@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Skillumni</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="dashboard-common.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <span class="logo-icon">🎓</span>
+                <h2 class="logo-text">Skillumni</h2>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+                <h3 id="userName">Admin</h3>
+                <span class="user-role">Operations Manager</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span class="icon">📊</span>
+                <span class="text">Overview</span>
+            </a>
+            <a href="#leads" class="nav-item" data-section="leads">
+                <span class="icon">🎯</span>
+                <span class="text">Lead Management</span>
+            </a>
+            <a href="#employees" class="nav-item" data-section="employees">
+                <span class="icon">👔</span>
+                <span class="text">Employee Management</span>
+            </a>
+            <a href="#enrollment" class="nav-item" data-section="enrollment">
+                <span class="icon">📚</span>
+                <span class="text">Course Enrollment</span>
+            </a>
+            <a href="#reports" class="nav-item" data-section="reports">
+                <span class="icon">📈</span>
+                <span class="text">Reports</span>
+            </a>
+            <a href="#communication" class="nav-item" data-section="communication">
+                <span class="icon">💬</span>
+                <span class="text">Communication</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">
+                <span class="icon">🚪</span>
+                <span class="text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title" id="pageTitle">Admin Overview</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search..." class="search-input">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="notification-btn">
+                    <span class="icon">🔔</span>
+                    <span class="badge">8</span>
+                </button>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0ea5e9&color=fff" alt="User"
+                        class="user-avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section class="content-section active" id="overview-section">
+            <div class="section-header">
+                <h2>Admin Overview</h2>
+                <div class="header-actions">
+                    <select class="time-filter">
+                        <option>Today</option>
+                        <option>This Week</option>
+                        <option>This Month</option>
+                    </select>
+                    <button class="btn-primary">
+                        <span>📊</span> Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <h3>Assigned Leads</h3>
+                        <div class="stat-value">156</div>
+                        <div class="stat-change positive">
+                            <span>↑ 12</span> from yesterday
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card success">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3>Conversions Today</h3>
+                        <div class="stat-value">23</div>
+                        <div class="stat-change positive">
+                            <span>↑ 5</span> from yesterday
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3>Active Employees</h3>
+                        <div class="stat-value">12</div>
+                        <div class="stat-change neutral">
+                            <span>→</span> No change
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card info">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3>Team Revenue</h3>
+                        <div class="stat-value">₹12.5L</div>
+                        <div class="stat-change positive">
+                            <span>↑ 18%</span> this month
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Targets -->
+            <div class="targets-card">
+                <div class="card-header">
+                    <h3>📅 Daily Targets</h3>
+                    <span class="date-badge">December 23, 2025</span>
+                </div>
+                <div class="targets-grid">
+                    <div class="target-item">
+                        <div class="target-label">Leads to Assign</div>
+                        <div class="target-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="progress-text">15/20</span>
+                        </div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-label">Follow-ups Required</div>
+                        <div class="target-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill success" style="width: 90%"></div>
+                            </div>
+                            <span class="progress-text">27/30</span>
+                        </div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-label">Conversion Target</div>
+                        <div class="target-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill warning" style="width: 60%"></div>
+                            </div>
+                            <span class="progress-text">18/30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Performance -->
+            <div class="team-performance-card">
+                <div class="card-header">
+                    <h3>👥 Team Performance Today</h3>
+                    <a href="#employees" class="view-all">View All →</a>
+                </div>
+                <div class="performance-grid" id="teamPerformanceGrid">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-card">
+                <div class="card-header">
+                    <h3>🕐 Recent Activity</h3>
+                </div>
+                <div class="activity-list" id="activityList">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Lead Management Section -->
+        <section class="content-section" id="leads-section">
+            <div class="section-header">
+                <h2>Lead Management</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary">
+                        <span>📥</span> Import Leads
+                    </button>
+                    <button class="btn-primary" onclick="openAddLeadModal()">
+                        <span>➕</span> Add Lead
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lead Pipeline -->
+            <div class="pipeline-container">
+                <div class="pipeline-stage">
+                    <div class="stage-header">
+                        <h4>New</h4>
+                        <span class="stage-count">45</span>
+                    </div>
+                    <div class="stage-cards" id="newLeads"></div>
+                    <button class="assign-btn">Assign to Employee</button>
+                </div>
+
+                <div class="pipeline-stage">
+                    <div class="stage-header">
+                        <h4>Contacted</h4>
+                        <span class="stage-count">32</span>
+                    </div>
+                    <div class="stage-cards" id="contactedLeads"></div>
+                </div>
+
+                <div class="pipeline-stage">
+                    <div class="stage-header">
+                        <h4>Interested</h4>
+                        <span class="stage-count">28</span>
+                    </div>
+                    <div class="stage-cards" id="interestedLeads"></div>
+                </div>
+
+                <div class="pipeline-stage success">
+                    <div class="stage-header">
+                        <h4>Converted</h4>
+                        <span class="stage-count">23</span>
+                    </div>
+                    <div class="stage-cards" id="convertedLeads"></div>
+                </div>
+
+                <div class="pipeline-stage danger">
+                    <div class="stage-header">
+                        <h4>Lost</h4>
+                        <span class="stage-count">12</span>
+                    </div>
+                    <div class="stage-cards" id="lostLeads"></div>
+                </div>
+            </div>
+
+            <!-- Lead Analytics -->
+            <div class="analytics-row">
+                <div class="analytics-card">
+                    <h4>Lead Sources</h4>
+                    <canvas id="leadSourceChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h4>Conversion Trend</h4>
+                    <canvas id="conversionTrendChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Management Section -->
+        <section class="content-section" id="employees-section">
+            <div class="section-header">
+                <h2>Employee Management</h2>
+                <div class="header-actions">
+                    <button class="btn-primary">
+                        <span>📊</span> Performance Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Employee Stats -->
+            <div class="employee-stats-row">
+                <div class="employee-stat-card">
+                    <span class="stat-icon">👔</span>
+                    <div class="stat-info">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Total Employees</div>
+                    </div>
+                </div>
+                <div class="employee-stat-card">
+                    <span class="stat-icon">✅</span>
+                    <div class="stat-info">
+                        <div class="stat-value">10</div>
+                        <div class="stat-label">Active Now</div>
+                    </div>
+                </div>
+                <div class="employee-stat-card">
+                    <span class="stat-icon">📞</span>
+                    <div class="stat-info">
+                        <div class="stat-value">234</div>
+                        <div class="stat-label">Total Calls Today</div>
+                    </div>
+                </div>
+                <div class="employee-stat-card">
+                    <span class="stat-icon">💬</span>
+                    <div class="stat-info">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Follow-ups Done</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Table -->
+            <div class="data-table-card">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search employees..." id="employeeSearch">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Status</th>
+                                <th>Assigned Leads</th>
+                                <th>Calls Today</th>
+                                <th>Conversions</th>
+                                <th>Performance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTableBody">
+                            <!-- Will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Enrollment Section -->
+        <section class="content-section" id="enrollment-section">
+            <div class="section-header">
+                <h2>Course Enrollment</h2>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="openEnrollStudentModal()">
+                        <span>➕</span> Enroll Student
+                    </button>
+                </div>
+            </div>
+
+            <!-- Available Courses -->
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section class="content-section" id="reports-section">
+            <div class="section-header">
+                <h2>Reports & Analytics</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary">
+                        <span>📥</span> Export All
+                    </button>
+                    <button class="btn-primary">
+                        <span>📊</span> Custom Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report Cards -->
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-icon">📊</div>
+                    <h3>Conversion Report</h3>
+                    <p>Team-wise conversion rates and trends</p>
+                    <button class="btn-sm">Generate</button>
+                </div>
+                <div class="report-card">
+                    <div class="report-icon">👥</div>
+                    <h3>Employee Performance</h3>
+                    <p>Individual and team performance metrics</p>
+                    <button class="btn-sm">Generate</button>
+                </div>
+                <div class="report-card">
+                    <div class="report-icon">📚</div>
+                    <h3>Course Demand</h3>
+                    <p>Most requested courses and trends</p>
+                    <button class="btn-sm">Generate</button>
+                </div>
+                <div class="report-card">
+                    <div class="report-icon">💰</div>
+                    <h3>Revenue Report</h3>
+                    <p>Team revenue and payment tracking</p>
+                    <button class="btn-sm">Generate</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Communication Section -->
+        <section class="content-section" id="communication-section">
+            <div class="section-header">
+                <h2>Communication Tools</h2>
+            </div>
+
+            <div class="communication-grid">
+                <!-- WhatsApp Panel -->
+                <div class="comm-card">
+                    <div class="comm-header">
+                        <h3>💬 WhatsApp Campaigns</h3>
+                        <button class="btn-sm">New Campaign</button>
+                    </div>
+                    <div class="comm-body">
+                        <div class="template-list">
+                            <div class="template-item">
+                                <span class="template-name">Welcome Message</span>
+                                <button class="btn-icon">Send</button>
+                            </div>
+                            <div class="template-item">
+                                <span class="template-name">Follow-up Reminder</span>
+                                <button class="btn-icon">Send</button>
+                            </div>
+                            <div class="template-item">
+                                <span class="template-name">Course Information</span>
+                                <button class="btn-icon">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Panel -->
+                <div class="comm-card">
+                    <div class="comm-header">
+                        <h3>📧 Email Campaigns</h3>
+                        <button class="btn-sm">New Email</button>
+                    </div>
+                    <div class="comm-body">
+                        <div class="template-list">
+                            <div class="template-item">
+                                <span class="template-name">Course Brochure</span>
+                                <button class="btn-icon">Send</button>
+                            </div>
+                            <div class="template-item">
+                                <span class="template-name">Enrollment Confirmation</span>
+                                <button class="btn-icon">Send</button>
+                            </div>
+                            <div class="template-item">
+                                <span class="template-name">Payment Reminder</span>
+                                <button class="btn-icon">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMS Panel -->
+                <div class="comm-card">
+                    <div class="comm-header">
+                        <h3>📱 SMS Notifications</h3>
+                        <button class="btn-sm">Send SMS</button>
+                    </div>
+                    <div class="comm-body">
+                        <div class="sms-stats">
+                            <div class="sms-stat">
+                                <div class="sms-value">234</div>
+                                <div class="sms-label">Sent Today</div>
+                            </div>
+                            <div class="sms-stat">
+                                <div class="sms-value">89%</div>
+                                <div class="sms-label">Delivery Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="dashboard-common.js"></script>
+    <script src="admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+
+</html>

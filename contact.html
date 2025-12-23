@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact Skillumni - Get in touch for course details, enrollment support, partnerships, or general queries">
+    <title>Contact Us - Skillumni</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-page {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .contact-header h1 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact-header p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-2xl);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .contact-info-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info-section h2 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.5rem;
+        }
+
+        .contact-info-section h3 {
+            color: var(--accent-primary);
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.1rem;
+        }
+
+        .contact-info-section p,
+        .contact-info-section li {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .contact-info-section ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .contact-info-section a {
+            color: var(--accent-primary);
+            transition: var(--transition-normal);
+        }
+
+        .contact-info-section a:hover {
+            color: var(--accent-secondary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-form-section h2 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.8rem;
+        }
+
+        .contact-form-section>p {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+            font-weight: 500;
+        }
+
+        .form-group label .required {
+            color: #f5576c;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            transition: var(--transition-normal);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .checkbox-group label a {
+            color: var(--accent-primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--glow-primary);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-secondary);
+        }
+
+        .privacy-note {
+            background: rgba(14, 165, 233, 0.1);
+            border-left: 4px solid var(--accent-primary);
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+            border-radius: var(--radius-sm);
+        }
+
+        .privacy-note h3 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+            font-size: 1rem;
+        }
+
+        .privacy-note p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .business-hours {
+            background: var(--secondary-bg);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .business-hours p {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .business-hours p:last-child {
+            margin-bottom: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-lg);
+            transition: var(--transition-normal);
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">Skillumni</a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="dropdown">
+                    <a href="all-courses.html" class="nav-link dropdown-toggle">Classes <span class="arrow">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <h4>Technical</h4>
+                            <a href="#" class="dropdown-item">Artificial Intelligence</a>
+                            <a href="#" class="dropdown-item">Cloud Computing</a>
+                            <a href="#" class="dropdown-item">Cybersecurity</a>
+                            <a href="#" class="dropdown-item">Data Science</a>
+                            <a href="#" class="dropdown-item">Full Stack Web Development</a>
+                            <a href="#" class="dropdown-item">Machine Learning</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Management</h4>
+                            <a href="#" class="dropdown-item">Business Analytics</a>
+                            <a href="#" class="dropdown-item">Finance Management</a>
+                            <a href="#" class="dropdown-item">Human Resources Management</a>
+                            <a href="#" class="dropdown-item">Stock Market</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Life Sciences</h4>
+                            <a href="#" class="dropdown-item">Clinical Research</a>
+                            <a href="#" class="dropdown-item">Biotechnology</a>
+                            <a href="#" class="dropdown-item">Genetic Engineering</a>
+                            <a href="#" class="dropdown-item">Investment Strategies</a>
+                            <a href="#" class="dropdown-item">Nanotechnology</a>
+                            <a href="#" class="dropdown-item">Psychology</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Non-Technical</h4>
+                            <a href="#" class="dropdown-item">AutoCAD</a>
+                            <a href="#" class="dropdown-item">Electric Vehicle Design</a>
+                            <a href="#" class="dropdown-item">Embedded Systems</a>
+                            <a href="#" class="dropdown-item">VLSI</a>
+                            <a href="#" class="dropdown-item">Robotics & Automation</a>
+                            <a href="#" class="dropdown-item">UI/UX Design</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="index.html#mentors" class="nav-link">Mentors</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="index.html#pricing" class="btn btn-primary">Apply Now</a></li>
+            </ul>
+
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTACT PAGE CONTENT -->
+    <section class="contact-page">
+        <div class="contact-container">
+            <a href="index.html" class="back-link">← Back to Home</a>
+
+            <div class="contact-header">
+                <h1>Contact Us</h1>
+                <p>We're here to help you take the next step in your learning and career journey. Reach out to us for
+                    course details, enrollment support, partnerships, or any general queries.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Company Information -->
+                <div class="contact-info-section">
+                    <h2>📍 Company Information</h2>
+
+                    <div class="info-item">
+                        <div>
+                            <p><strong>Brand Name:</strong> Skillumni</p>
+                            <p><strong>Legal Entity:</strong> UYPS Skillspace Edutech Private Limited</p>
+                        </div>
+                    </div>
+
+                    <h3>Operational Office:</h3>
+                    <p>552, 2nd Floor, 16th Main, 15th Cross Road,<br>
+                        4th Sector, HSR Layout,<br>
+                        Bengaluru, Karnataka – 560102, India</p>
+
+                    <h3>Registered Office:</h3>
+                    <p>#1098/1, Kurubara Keri,<br>
+                        Davangere, Karnataka – 577001, India</p>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="contact-info-section">
+                    <h2>📞 Contact Details</h2>
+
+                    <h3>Customer Care / WhatsApp:</h3>
+                    <p><a href="tel:+916361164382">+91 63611 64382</a></p>
+
+                    <h3>Email:</h3>
+                    <ul>
+                        <li><a href="mailto:info@skillumni.com">info@skillumni.com</a></li>
+                        <li><a href="mailto:support@skillumni.com">support@skillumni.com</a></li>
+                    </ul>
+
+                    <div class="business-hours">
+                        <h3 style="margin-top: 0;">Business Hours:</h3>
+                        <p><strong>Monday – Saturday:</strong> 9:30 AM to 6:30 PM (IST)</p>
+                        <p><strong>Sunday & Public Holidays:</strong> Closed</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-section">
+                <h2>Get in Touch with Skillumni</h2>
+                <p>Fill out the form below and our team will get back to you within 24 business hours.</p>
+
+                <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" required
+                                placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="mobile" name="mobile" required placeholder="+91 XXXXX XXXXX"
+                                pattern="[0-9+\s\-()]{10,15}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City / Location</label>
+                            <input type="text" id="city" name="city" placeholder="Enter your city">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course">Interested Course</label>
+                            <select id="course" name="course">
+                                <option value="">Select a course</option>
+                                <option value="artificial-intelligence">Artificial Intelligence</option>
+                                <option value="machine-learning">Machine Learning</option>
+                                <option value="data-science">Data Science</option>
+                                <option value="full-stack-web-development">Full Stack Web Development</option>
+                                <option value="cloud-computing">Cloud Computing</option>
+                                <option value="cybersecurity">Cybersecurity</option>
+                                <option value="business-analytics">Business Analytics</option>
+                                <option value="ui-ux-design">UI/UX Design</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="purpose">Purpose of Contact</label>
+                            <select id="purpose" name="purpose">
+                                <option value="">Select purpose</option>
+                                <option value="course-enquiry">Course Enquiry</option>
+                                <option value="enrollment-support">Enrollment Support</option>
+                                <option value="payment-refund">Payment / Refund Query</option>
+                                <option value="certification-issue">Certification Issue</option>
+                                <option value="partnership">Partnership / Collaboration</option>
+                                <option value="technical-support">Technical Support</option>
+                                <option value="general-query">General Query</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message <span class="required">*</span></label>
+                        <textarea id="message" name="message" required
+                            placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        <label for="consent">
+                            I agree to Skillumni's <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and
+                            consent to be contacted via phone, email, or WhatsApp.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        👉 Submit Enquiry
+                    </button>
+                </form>
+
+                <div class="privacy-note">
+                    <h3>🔐 Data & Privacy Note</h3>
+                    <p>Your information is collected only for communication and support purposes and is handled securely
+                        in accordance with our <a href="privacy-policy.html"
+                            style="color: var(--accent-primary);">Privacy Policy</a> and applicable laws, including the
+                        Information Technology Act, 2000 and GDPR standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Skillumni</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">India's most trusted online training &
+                        bootcamp platform helping students, graduates, and professionals master in-demand skills.</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Where Education Meets Employability</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index.html#courses">Courses</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="refund-policy.html">Refund Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@skillumni.com">support@skillumni.com</a></li>
+                        <li><a href="tel:+916361164382">+91 63611 64382</a></li>
+                        <li style="color: var(--text-secondary); line-height: 1.6;">552, 2nd Floor 16th Main, 15th Cross
+                            Rd, 4th Sector, HSR Layout, Bengaluru, Karnataka 560102</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="margin-bottom: 0.5rem;">Company Name: UYPS Skillspace Edutech Private Limited | Business Name:
+                    Skillumni</p>
+                <p style="margin-bottom: 1rem;">GSTIN/UIN: 29AADCU7773Q1Z8</p>
+                <p>© 2025 Skillumni. UYPS SKILLSPACE EDUTECH PRIVATE LIMITED All Rights Reserved.</p>
+
+                <div class="footer-legal">
+                    <a href="disclaimer.html">Disclaimer</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="refund-policy.html">Cancellation & Refund</a>
+                    <a href="terms-of-service.html">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+
+            // In a real application, you would send this data to a server
+            console.log('Form submitted with data:', data);
+
+            // Show success message
+            alert('Thank you for contacting Skillumni! We have received your enquiry and will get back to you within 24 business hours.');
+
+            // Reset form
+            event.target.reset();
+
+            // In production, you would integrate with:
+            // - Email service (SendGrid, AWS SES, etc.)
+            // - CRM system
+            // - Database to store enquiries
+        }
+    </script>
+</body>
+
+</html>

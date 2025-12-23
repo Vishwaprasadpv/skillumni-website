@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="About Skillumni - India's future-focused EdTech platform empowering learners with industry-relevant skills and career readiness. Learn about our vision, mission, and leadership.">
+    <title>About Us - Skillumni</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-page {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .about-hero {
+            text-align: center;
+            padding: var(--spacing-3xl) 0;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .about-hero h1 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .about-hero .tagline {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .about-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .about-section h2 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .about-section h3 {
+            color: var(--accent-primary);
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.5rem;
+        }
+
+        .about-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md);
+            font-size: 1.1rem;
+        }
+
+        .about-section ul {
+            list-style: none;
+            margin-left: 0;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .about-section ul li {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-sm);
+            padding-left: var(--spacing-lg);
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .about-section ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .company-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .info-card {
+            background: var(--secondary-bg);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .info-card h4 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.2rem;
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .vision-mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .vm-card {
+            background: var(--secondary-bg);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+            transition: all var(--transition-normal);
+        }
+
+        .vm-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-primary);
+        }
+
+        .vm-card .icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .vm-card h3 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.8rem;
+        }
+
+        .vm-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .philosophy-item {
+            background: var(--secondary-bg);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .philosophy-item:hover {
+            background: rgba(14, 165, 233, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .philosophy-item .emoji {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .philosophy-item h4 {
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.3rem;
+        }
+
+        .philosophy-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .leadership-section {
+            background: var(--secondary-bg);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .leader-card {
+            background: var(--card-bg);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .leader-card .avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto var(--spacing-lg);
+            color: white;
+            font-weight: 700;
+        }
+
+        .leader-card h4 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+            font-size: 1.5rem;
+        }
+
+        .leader-card .role {
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stats-highlight {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-lg);
+            margin: var(--spacing-3xl) 0;
+        }
+
+        .stats-highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .stat-highlight {
+            padding: var(--spacing-lg);
+        }
+
+        .stat-highlight .number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-highlight .label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .cta-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-3xl);
+            text-align: center;
+            border: 2px solid var(--accent-primary);
+            box-shadow: var(--glow-primary);
+            margin-top: var(--spacing-3xl);
+        }
+
+        .cta-section h2 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+
+            .vision-mission-grid,
+            .philosophy-grid,
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero .tagline {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">Skillumni</a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="dropdown">
+                    <a href="all-courses.html" class="nav-link dropdown-toggle">Classes <span class="arrow">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <h4>Technical</h4>
+                            <a href="courses/artificial-intelligence.html" class="dropdown-item">Artificial
+                                Intelligence</a>
+                            <a href="courses/cloud-computing.html" class="dropdown-item">Cloud Computing</a>
+                            <a href="courses/cybersecurity.html" class="dropdown-item">Cybersecurity</a>
+                            <a href="courses/data-science.html" class="dropdown-item">Data Science</a>
+                            <a href="courses/full-stack-web-development.html" class="dropdown-item">Full Stack Web
+                                Development</a>
+                            <a href="courses/machine-learning.html" class="dropdown-item">Machine Learning</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Management</h4>
+                            <a href="courses/business-analytics.html" class="dropdown-item">Business Analytics</a>
+                            <a href="courses/finance-management.html" class="dropdown-item">Finance Management</a>
+                            <a href="courses/human-resources-management.html" class="dropdown-item">Human Resources
+                                Management</a>
+                            <a href="courses/stock-market.html" class="dropdown-item">Stock Market</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Life Sciences</h4>
+                            <a href="courses/clinical-research.html" class="dropdown-item">Clinical Research</a>
+                            <a href="courses/biotechnology.html" class="dropdown-item">Biotechnology</a>
+                            <a href="courses/genetic-engineering.html" class="dropdown-item">Genetic Engineering</a>
+                            <a href="courses/investment-strategies.html" class="dropdown-item">Investment Strategies</a>
+                            <a href="courses/nanotechnology.html" class="dropdown-item">Nanotechnology</a>
+                            <a href="courses/psychology.html" class="dropdown-item">Psychology</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Non-Technical</h4>
+                            <a href="courses/autocad.html" class="dropdown-item">AutoCAD</a>
+                            <a href="courses/electric-vehicle-design.html" class="dropdown-item">Electric Vehicle
+                                Design</a>
+                            <a href="courses/embedded-systems.html" class="dropdown-item">Embedded Systems</a>
+                            <a href="courses/vlsi.html" class="dropdown-item">VLSI</a>
+                            <a href="courses/robotics-automation.html" class="dropdown-item">Robotics & Automation</a>
+                            <a href="courses/ui-ux-design.html" class="dropdown-item">UI/UX Design</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="index.html#mentors" class="nav-link">Mentors</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="register.html" class="btn btn-primary">Apply Now</a></li>
+            </ul>
+
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ABOUT PAGE CONTENT -->
+    <section class="about-page">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="about-hero">
+                <h1>About Skillumni</h1>
+                <p class="tagline">Forge Your Skills. Shape Your Future.</p>
+            </div>
+
+            <!-- Introduction -->
+            <div class="about-section">
+                <h2>🎓 Who We Are</h2>
+                <p>
+                    Skillumni is a future-focused EdTech platform committed to empowering learners with
+                    industry-relevant skills,
+                    practical exposure, and career readiness. Operated by <strong>UYPS Skillspace Edutech Private
+                        Limited</strong>,
+                    Skillumni was founded with a clear purpose: to bridge the gap between academic learning and
+                    real-world industry
+                    requirements by delivering affordable, outcome-driven education.
+                </p>
+                <p>
+                    We are an Indian private limited company in the education technology and e-learning sector,
+                    incorporated on
+                    <strong>7 March 2025</strong> and headquartered operationally in <strong>HSR Layout,
+                        Bengaluru</strong>, with
+                    our registered office in <strong>Davangere, Karnataka</strong>. We design and deliver expert-led
+                    online programs
+                    that help students, graduates, and working professionals upskill, reskill, and transform their
+                    careers in a
+                    rapidly evolving job market.
+                </p>
+
+                <div class="company-info-grid">
+                    <div class="info-card">
+                        <h4>📅 Incorporated</h4>
+                        <p>7 March 2025</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>🏢 Operational Office</h4>
+                        <p>HSR Layout, Bengaluru, Karnataka</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📍 Registered Office</h4>
+                        <p>Davangere, Karnataka</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>🏛️ Legal Entity</h4>
+                        <p>UYPS Skillspace Edutech Private Limited</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What We Do -->
+            <div class="about-section">
+                <h2>💼 What We Do</h2>
+                <p>
+                    At Skillumni, we offer a wide range of career-oriented courses across <strong>technology,
+                        management, design,
+                        and professional skills</strong>. Our programs emphasize hands-on learning through live
+                    sessions, real-world
+                    projects, assessments, and portfolio development.
+                </p>
+                <p>
+                    Each course is curated and delivered by experienced instructors and industry mentors to ensure
+                    relevance, depth,
+                    and practical applicability. Skillumni learners benefit from structured curricula, quizzes,
+                    downloadable resources,
+                    mentor guidance, and recognized certificates of completion.
+                </p>
+            </div>
+
+            <!-- Learning Philosophy -->
+            <div class="about-section">
+                <h2>📚 Our Learning Philosophy</h2>
+                <p>We believe education should be:</p>
+
+                <div class="philosophy-grid">
+                    <div class="philosophy-item">
+                        <div class="emoji">💡</div>
+                        <h4>Practical</h4>
+                        <p>Focused on real skills used in real jobs</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <div class="emoji">🌍</div>
+                        <h4>Accessible</h4>
+                        <p>Affordable pricing without compromising quality</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <div class="emoji">⏰</div>
+                        <h4>Flexible</h4>
+                        <p>Learn anytime, anywhere with lifetime LMS access</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <div class="emoji">🚀</div>
+                        <h4>Career-Driven</h4>
+                        <p>Aligned with placement support, internships, and job readiness</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vision & Mission -->
+            <div class="about-section">
+                <h2>🎯 Vision & Mission</h2>
+
+                <div class="vision-mission-grid">
+                    <div class="vm-card">
+                        <div class="icon">🔭</div>
+                        <h3>Our Vision</h3>
+                        <p>
+                            To transform careers by making high-quality, industry-relevant education accessible to
+                            everyone,
+                            regardless of background or location.
+                        </p>
+                    </div>
+
+                    <div class="vm-card">
+                        <div class="icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>
+                            To provide expert-led, affordable online courses that help learners build practical skills,
+                            strengthen portfolios, and confidently connect with career opportunities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Highlight -->
+            <div class="stats-highlight">
+                <div class="stats-highlight-grid">
+                    <div class="stat-highlight">
+                        <span class="number">24+</span>
+                        <span class="label">Industry-Focused Courses</span>
+                    </div>
+                    <div class="stat-highlight">
+                        <span class="number">5K+</span>
+                        <span class="label">Trusted Students</span>
+                    </div>
+                    <div class="stat-highlight">
+                        <span class="number">500+</span>
+                        <span class="label">Hiring Partners</span>
+                    </div>
+                    <div class="stat-highlight">
+                        <span class="number">99%</span>
+                        <span class="label">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leadership -->
+            <div class="about-section">
+                <h2>👥 Leadership & Team</h2>
+                <p>
+                    Skillumni is led by its founders and directors <strong>Vinayak Jagannath Kamblekar</strong> and
+                    <strong>Ashwini Mahantesh Kalkutigar</strong>, with Vinayak Jagannath Kamblekar serving as CEO.
+                </p>
+                <p>
+                    Our growing team includes academic mentors, instructors, and industry professionals who share a
+                    common goal:
+                    <strong>learner success</strong>.
+                </p>
+
+                <div class="leadership-section">
+                    <div class="leadership-grid">
+                        <div class="leader-card">
+                            <div class="avatar">VK</div>
+                            <h4>Vinayak Jagannath Kamblekar</h4>
+                            <p class="role">CEO & Co-Founder</p>
+                        </div>
+                        <div class="leader-card">
+                            <div class="avatar">AK</div>
+                            <h4>Ashwini Mahantesh Kalkutigar</h4>
+                            <p class="role">Co-Founder & Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust & Compliance -->
+            <div class="about-section">
+                <h2>🔒 Trust, Transparency & Compliance</h2>
+                <p>
+                    We operate with a strong commitment to transparency, learner safety, and data security. Skillumni
+                    follows
+                    robust privacy, security, and compliance practices aligned with <strong>Indian IT laws</strong> and
+                    <strong>global standards</strong>.
+                </p>
+                <p>
+                    Our platform uses secure technologies and trusted payment gateways to ensure a safe and reliable
+                    learning
+                    experience. We prioritize:
+                </p>
+                <ul>
+                    <li>Data Privacy & Protection</li>
+                    <li>Secure Payment Processing</li>
+                    <li>Transparent Policies</li>
+                    <li>Learner Safety</li>
+                    <li>Regulatory Compliance</li>
+                </ul>
+            </div>
+
+            <!-- Looking Ahead -->
+            <div class="about-section">
+                <h2>🌟 Looking Ahead</h2>
+                <p>
+                    As we grow, Skillumni aims to:
+                </p>
+                <ul>
+                    <li>Expand our mentor network with industry experts</li>
+                    <li>Introduce structured internship programs</li>
+                    <li>Build a strong alumni community</li>
+                    <li>Launch a mobile-first learning experience</li>
+                    <li>Create measurable career impact for every learner</li>
+                </ul>
+                <p>
+                    Our long-term focus is to create <strong>measurable career impact</strong> for every learner who
+                    joins
+                    the Skillumni ecosystem.
+                </p>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h2>Ready to Transform Your Career?</h2>
+                <p>Join thousands of learners who are building their future with Skillumni</p>
+                <div class="cta-buttons">
+                    <a href="all-courses.html" class="btn btn-primary">Explore Courses</a>
+                    <a href="register.html" class="btn btn-outline">Apply Now</a>
+                    <a href="contact.html" class="btn btn-outline">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Skillumni</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">India's most trusted online training &
+                        bootcamp platform helping students, graduates, and professionals master in-demand skills.</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Where Education Meets Employability</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="all-courses.html">All Courses</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="refund-policy.html">Refund Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@skillumni.com">support@skillumni.com</a></li>
+                        <li><a href="tel:+916361164382">+91 63611 64382</a></li>
+                        <li style="color: var(--text-secondary); line-height: 1.6;">552, 2nd Floor 16th Main, 15th Cross
+                            Rd, 4th Sector, HSR Layout, Bengaluru, Karnataka 560102</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="margin-bottom: 0.5rem;">Company Name: UYPS Skillspace Edutech Private Limited | Business Name:
+                    Skillumni</p>
+                <p style="margin-bottom: 1rem;">GSTIN/UIN: 29AADCU7773Q1Z8</p>
+                <p>© 2025 Skillumni. UYPS SKILLSPACE EDUTECH PRIVATE LIMITED All Rights Reserved.</p>
+
+                <div class="footer-legal">
+                    <a href="disclaimer.html">Disclaimer</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="refund-policy.html">Cancellation & Refund</a>
+                    <a href="terms-of-service.html">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

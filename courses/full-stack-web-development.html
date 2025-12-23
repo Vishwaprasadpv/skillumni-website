@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Master Full Stack Web Development with React, Node.js, and MongoDB. Build complete web applications from scratch with expert-led training.">
+    <title>Full Stack Web Development Course - Skillumni</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Include all styles from artificial-intelligence.html */
+        .course-page {
+            padding-top: 100px;
+            min-height: 100vh
+        }
+
+        .breadcrumb {
+            padding: var(--spacing-md) 0;
+            color: var(--text-secondary);
+            font-size: .9rem
+        }
+
+        .breadcrumb a {
+            color: var(--accent-primary);
+            transition: var(--transition-normal)
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-secondary)
+        }
+
+        .course-header {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-xl);
+            border: 1px solid var(--border-color)
+        }
+
+        .course-header h1 {
+            margin-bottom: var(--spacing-md);
+            font-size: 2.5rem
+        }
+
+        .course-meta {
+            display: flex;
+            gap: var(--spacing-xl);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-lg)
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--text-secondary)
+        }
+
+        .meta-item strong {
+            color: var(--text-primary)
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: #fbbf24;
+            font-weight: 600
+        }
+
+        .course-content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-3xl)
+        }
+
+        .course-main {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl)
+        }
+
+        .course-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            border: 1px solid var(--border-color)
+        }
+
+        .course-section h2 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm)
+        }
+
+        .course-section h3 {
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.3rem
+        }
+
+        .course-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md)
+        }
+
+        .learning-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md)
+        }
+
+        .learning-point {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            background: var(--secondary-bg);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--accent-primary)
+        }
+
+        .learning-point strong {
+            color: var(--text-primary)
+        }
+
+        .curriculum-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm)
+        }
+
+        .curriculum-item {
+            padding: var(--spacing-md);
+            background: var(--secondary-bg);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--accent-secondary);
+            color: var(--text-secondary);
+            transition: var(--transition-normal)
+        }
+
+        .curriculum-item:hover {
+            background: rgba(14, 165, 233, .1);
+            transform: translateX(5px)
+        }
+
+        .requirements-list,
+        .materials-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm)
+        }
+
+        .requirements-list li,
+        .materials-list li {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--secondary-bg);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm)
+        }
+
+        .requirements-list li::before {
+            content: '✓';
+            color: var(--accent-primary);
+            font-weight: 700;
+            flex-shrink: 0
+        }
+
+        .materials-list li::before {
+            content: '📦';
+            flex-shrink: 0
+        }
+
+        .course-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            border: 2px solid var(--accent-primary);
+            box-shadow: var(--glow-primary);
+            margin-bottom: var(--spacing-lg)
+        }
+
+        .price-section {
+            text-align: center;
+            margin-bottom: var(--spacing-lg)
+        }
+
+        .current-price {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            display: block;
+            margin-top: var(--spacing-xs)
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: #22c55e;
+            color: #fff;
+            padding: .5rem 1rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            margin-top: var(--spacing-sm)
+        }
+
+        .enroll-btn {
+            width: 100%;
+            padding: 1.2rem 2rem;
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--glow-primary);
+            margin-bottom: var(--spacing-lg)
+        }
+
+        .enroll-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow-secondary)
+        }
+
+        .benefits-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm)
+        }
+
+        .benefits-list li {
+            padding: var(--spacing-sm);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm)
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            color: #22c55e;
+            font-weight: 700;
+            flex-shrink: 0
+        }
+
+        .share-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--border-color)
+        }
+
+        .share-section h3 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.1rem
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap
+        }
+
+        .share-btn {
+            padding: .75rem 1.5rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-size: .9rem
+        }
+
+        .share-btn:hover {
+            background: var(--accent-primary);
+            color: #fff;
+            transform: translateY(-2px)
+        }
+
+        .tags {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-lg)
+        }
+
+        .tag {
+            padding: .5rem 1rem;
+            background: rgba(14, 165, 233, .1);
+            border: 1px solid var(--accent-primary);
+            border-radius: var(--radius-lg);
+            color: var(--accent-primary);
+            font-size: .85rem;
+            font-weight: 500
+        }
+
+        @media (max-width:968px) {
+            .course-content-grid {
+                grid-template-columns: 1fr
+            }
+
+            .course-sidebar {
+                position: relative;
+                top: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="../index.html" class="logo">Skillumni</a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="dropdown">
+                    <a href="../index.html#courses" class="nav-link dropdown-toggle">Classes <span
+                            class="arrow">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <h4>Technical</h4><a href="artificial-intelligence.html" class="dropdown-item">Artificial
+                                Intelligence</a><a href="cloud-computing.html" class="dropdown-item">Cloud
+                                Computing</a><a href="cybersecurity.html" class="dropdown-item">Cybersecurity</a><a
+                                href="data-science.html" class="dropdown-item">Data Science</a><a
+                                href="full-stack-web-development.html" class="dropdown-item">Full Stack Web
+                                Development</a><a href="machine-learning.html" class="dropdown-item">Machine
+                                Learning</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Management</h4><a href="business-analytics.html" class="dropdown-item">Business
+                                Analytics</a><a href="finance-management.html" class="dropdown-item">Finance
+                                Management</a><a href="human-resources-management.html" class="dropdown-item">Human
+                                Resources Management</a><a href="stock-market.html" class="dropdown-item">Stock
+                                Market</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Life Sciences</h4><a href="clinical-research.html" class="dropdown-item">Clinical
+                                Research</a><a href="biotechnology.html" class="dropdown-item">Biotechnology</a><a
+                                href="genetic-engineering.html" class="dropdown-item">Genetic Engineering</a><a
+                                href="investment-strategies.html" class="dropdown-item">Investment Strategies</a><a
+                                href="nanotechnology.html" class="dropdown-item">Nanotechnology</a><a
+                                href="psychology.html" class="dropdown-item">Psychology</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Non-Technical</h4><a href="autocad.html" class="dropdown-item">AutoCAD</a><a
+                                href="electric-vehicle-design.html" class="dropdown-item">Electric Vehicle Design</a><a
+                                href="embedded-systems.html" class="dropdown-item">Embedded Systems</a><a
+                                href="vlsi.html" class="dropdown-item">VLSI</a><a href="robotics-automation.html"
+                                class="dropdown-item">Robotics & Automation</a><a href="ui-ux-design.html"
+                                class="dropdown-item">UI/UX Design</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="../index.html#mentors" class="nav-link">Mentors</a></li>
+                <li><a href="../contact.html" class="nav-link">Contact</a></li>
+                <li><a href="../index.html#about" class="nav-link">About Us</a></li>
+                <li><a href="../register.html" class="btn btn-primary">Apply Now</a></li>
+            </ul>
+            <div class="mobile-menu-toggle" id="mobileToggle"><span></span><span></span><span></span></div>
+        </nav>
+    </header>
+
+    <section class="course-page">
+        <div class="container">
+            <div class="breadcrumb"><a href="../index.html">Home</a> / <span>Full Stack Web Development</span></div>
+
+            <div class="course-header">
+                <h1>Full Stack Web Development</h1>
+                <div class="course-meta">
+                    <div class="meta-item"><span>👥</span><strong>2,100</strong> students</div>
+                    <div class="meta-item"><span class="rating">⭐ 4.7</span></div>
+                    <div class="meta-item"><span>⏱️</span><strong>Course Duration:</strong> 60 hrs</div>
+                    <div class="meta-item"><span>📊</span><strong>Course Level:</strong> Beginner to Advance</div>
+                </div>
+            </div>
+
+            <div class="course-content-grid">
+                <div class="course-main">
+                    <div class="course-section">
+                        <h2>🎯 What I will learn?</h2>
+                        <div class="learning-points">
+                            <div class="learning-point">
+                                <div><strong>Frontend Development</strong> – HTML, CSS, JavaScript, React, and modern
+                                    frameworks</div>
+                            </div>
+                            <div class="learning-point">
+                                <div><strong>Backend Development</strong> – Node.js, Express, databases, and APIs</div>
+                            </div>
+                            <div class="learning-point">
+                                <div><strong>Full Stack Projects</strong> – Build complete web applications end-to-end
+                                </div>
+                            </div>
+                            <div class="learning-point">
+                                <div><strong>Deployment & DevOps</strong> – Git, Docker, CI/CD, and cloud deployment
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-section">
+                        <h2>📖 About Course</h2>
+                        <h3>Full Stack Web Development: Beginner to Advanced</h3>
+                        <p>Become a full stack developer with expertise in both frontend and backend technologies. Learn
+                            HTML, CSS, JavaScript, React, Node.js, Express, and databases. Build responsive, scalable
+                            web applications from scratch.</p>
+                        <p>Master modern development tools, version control, and deployment strategies. Work on
+                            real-world projects and build a professional portfolio. Perfect for aspiring web developers
+                            and career changers.</p>
+                        <p>Launch your career as a professional web developer! 🚀</p>
+                    </div>
+
+                    <div class="course-section">
+                        <h2>📚 Course Curriculum</h2>
+                        <div class="curriculum-list">
+                            <div class="curriculum-item">1. HTML5 & CSS3 Fundamentals</div>
+                            <div class="curriculum-item">2. JavaScript ES6+</div>
+                            <div class="curriculum-item">3. React.js</div>
+                            <div class="curriculum-item">4. Node.js & Express</div>
+                            <div class="curriculum-item">5. MongoDB & Databases</div>
+                            <div class="curriculum-item">6. RESTful APIs</div>
+                            <div class="curriculum-item">7. Authentication & Security</div>
+                            <div class="curriculum-item">8. State Management</div>
+                            <div class="curriculum-item">9. Testing & Debugging</div>
+                            <div class="curriculum-item">10. Git & Version Control</div>
+                            <div class="curriculum-item">11. Deployment & Hosting</div>
+                            <div class="curriculum-item">12. Full Stack Projects</div>
+                        </div>
+                    </div>
+
+                    <div class="course-section">
+                        <h2>✅ Requirements</h2>
+                        <ul class="requirements-list">
+                            <li>No Prior Web Development Knowledge Required</li>
+                            <li>Basic Computer Skills</li>
+                            <li>Computer with Internet Connection</li>
+                            <li>Determination to learn modern web technologies</li>
+                        </ul>
+                    </div>
+
+                    <div class="course-section">
+                        <h2>📦 Material Includes</h2>
+                        <ul class="materials-list">
+                            <li>60+ Hours of Step by Step Video Lectures</li>
+                            <li>Life Time LMS Access</li>
+                            <li>Section Quizzes and Coding Challenges</li>
+                            <li>Industry Based Full Stack Projects</li>
+                        </ul>
+                        <div class="tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Full Stack</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-sidebar">
+                    <div class="pricing-card">
+                        <div class="price-section">
+                            <span class="current-price">₹4,999</span>
+                            <span class="original-price">₹8,999</span>
+                            <span class="discount-badge">50% OFF</span>
+                        </div>
+                        <button class="enroll-btn" onclick="window.location.href='../register.html'">🚀 Enroll
+                            Now</button>
+                        <h3 style="color:var(--text-primary);margin-bottom:var(--spacing-md);font-size:1.1rem">Benefits
+                            Obtained:</h3>
+                        <ul class="benefits-list">
+                            <li>60+ hrs of Training</li>
+                            <li>Industry based assessments</li>
+                            <li>Outcome based learning</li>
+                            <li>Real-world projects</li>
+                            <li>Lifetime LMS Access</li>
+                            <li>Certificate of Completion</li>
+                        </ul>
+                    </div>
+                    <div class="share-section">
+                        <h3>SHARE:</h3>
+                        <div class="share-buttons">
+                            <button class="share-btn" onclick="shareOnFacebook()">📘 Facebook</button>
+                            <button class="share-btn" onclick="shareOnTwitter()">🐦 Twitter</button>
+                            <button class="share-btn" onclick="shareOnLinkedIn()">💼 LinkedIn</button>
+                            <button class="share-btn" onclick="shareOnWhatsApp()">💬 WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="margin-top:var(--spacing-3xl)">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Skillumni</h3>
+                    <p style="color:var(--text-secondary);margin-bottom:1rem">India's most trusted online training &
+                        bootcamp platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="../index.html#about">About Us</a></li>
+                        <li><a href="../all-courses.html">All Courses</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@skillumni.com">support@skillumni.com</a></li>
+                        <li><a href="tel:+916361164382">+91 63611 64382</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Skillumni. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>function shareOnFacebook() { window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank') } function shareOnTwitter() { window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=Check out this course!', '_blank') } function shareOnLinkedIn() { window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href), '_blank') } function shareOnWhatsApp() { window.open('https://wa.me/?text=' + encodeURIComponent(window.location.href), '_blank') }</script>
+</body>
+
+</html>

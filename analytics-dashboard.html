@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Analytics Dashboard - Monitor key metrics, track activity, and gain insights">
+    <title>Analytics Dashboard | Skillumni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="analytics-dashboard.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">Analytics</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Overview</span>
+            </a>
+            <a href="#analytics" class="nav-item" data-section="analytics">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Analytics</span>
+            </a>
+            <a href="#users" class="nav-item" data-section="users">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Users</span>
+            </a>
+            <a href="#courses" class="nav-item" data-section="courses">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">Courses</span>
+            </a>
+            <a href="#revenue" class="nav-item" data-section="revenue">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Revenue</span>
+            </a>
+            <a href="#activity" class="nav-item" data-section="activity">
+                <span class="nav-icon">⚡</span>
+                <span class="nav-text">Activity</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">AD</div>
+                <div class="user-info">
+                    <div class="user-name">Admin User</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title">Dashboard Overview</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="notification-btn">
+                    <span class="icon">🔔</span>
+                    <span class="badge">3</span>
+                </button>
+                <div class="date-display">
+                    <span class="icon">📅</span>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Key Metrics Cards -->
+            <section class="metrics-section">
+                <div class="metric-card primary">
+                    <div class="metric-header">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-trend positive">
+                            <span class="trend-icon">↗</span>
+                            <span class="trend-value">+12.5%</span>
+                        </div>
+                    </div>
+                    <div class="metric-body">
+                        <h3 class="metric-value" data-target="2847">0</h3>
+                        <p class="metric-label">Total Users</p>
+                        <div class="metric-footer">
+                            <span class="metric-change">+324 this month</span>
+                        </div>
+                    </div>
+                    <div class="metric-sparkline" id="usersSparkline"></div>
+                </div>
+
+                <div class="metric-card success">
+                    <div class="metric-header">
+                        <div class="metric-icon">💰</div>
+                        <div class="metric-trend positive">
+                            <span class="trend-icon">↗</span>
+                            <span class="trend-value">+8.2%</span>
+                        </div>
+                    </div>
+                    <div class="metric-body">
+                        <h3 class="metric-value" data-target="45678">$0</h3>
+                        <p class="metric-label">Revenue</p>
+                        <div class="metric-footer">
+                            <span class="metric-change">+$3,456 this week</span>
+                        </div>
+                    </div>
+                    <div class="metric-sparkline" id="revenueSparkline"></div>
+                </div>
+
+                <div class="metric-card warning">
+                    <div class="metric-header">
+                        <div class="metric-icon">📚</div>
+                        <div class="metric-trend positive">
+                            <span class="trend-icon">↗</span>
+                            <span class="trend-value">+15.8%</span>
+                        </div>
+                    </div>
+                    <div class="metric-body">
+                        <h3 class="metric-value" data-target="1234">0</h3>
+                        <p class="metric-label">Active Enrollments</p>
+                        <div class="metric-footer">
+                            <span class="metric-change">+189 this week</span>
+                        </div>
+                    </div>
+                    <div class="metric-sparkline" id="enrollmentsSparkline"></div>
+                </div>
+
+                <div class="metric-card info">
+                    <div class="metric-header">
+                        <div class="metric-icon">✅</div>
+                        <div class="metric-trend positive">
+                            <span class="trend-icon">↗</span>
+                            <span class="trend-value">+5.3%</span>
+                        </div>
+                    </div>
+                    <div class="metric-body">
+                        <h3 class="metric-value" data-target="892">0</h3>
+                        <p class="metric-label">Completions</p>
+                        <div class="metric-footer">
+                            <span class="metric-change">+47 this week</span>
+                        </div>
+                    </div>
+                    <div class="metric-sparkline" id="completionsSparkline"></div>
+                </div>
+            </section>
+
+            <!-- Charts Row -->
+            <section class="charts-section">
+                <div class="chart-card large">
+                    <div class="card-header">
+                        <h2 class="card-title">Revenue Overview</h2>
+                        <div class="card-actions">
+                            <select class="period-selector">
+                                <option value="7d">Last 7 days</option>
+                                <option value="30d" selected>Last 30 days</option>
+                                <option value="90d">Last 90 days</option>
+                                <option value="1y">Last year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Course Distribution</h2>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="courseDistributionChart"></canvas>
+                        <div class="chart-legend" id="courseLegend"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity & Performance Row -->
+            <section class="activity-section">
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Activity</h2>
+                        <button class="refresh-btn" onclick="refreshActivity()">
+                            <span class="icon">🔄</span>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list" id="activityList">
+                            <!-- Activity items will be dynamically inserted -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Top Performing Courses</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="performance-list" id="performanceList">
+                            <!-- Performance items will be dynamically inserted -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Stats & Quick Actions -->
+            <section class="bottom-section">
+                <div class="stats-card">
+                    <div class="card-header">
+                        <h2 class="card-title">User Statistics</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-icon">🆕</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">324</div>
+                                    <div class="stat-label">New Users</div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">🔥</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">1,847</div>
+                                    <div class="stat-label">Active Users</div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">⏸️</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">456</div>
+                                    <div class="stat-label">Inactive Users</div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 35%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">⭐</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">220</div>
+                                    <div class="stat-label">Premium Users</div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill premium" style="width: 65%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quick Actions</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="actions-grid">
+                            <button class="action-button primary" onclick="openAddUserModal()">
+                                <span class="action-icon">➕</span>
+                                <span class="action-text">Add User</span>
+                            </button>
+                            <button class="action-button success" onclick="openCreateCourseModal()">
+                                <span class="action-icon">📝</span>
+                                <span class="action-text">Create Course</span>
+                            </button>
+                            <button class="action-button warning" onclick="openGenerateReportModal()">
+                                <span class="action-icon">📊</span>
+                                <span class="action-text">Generate Report</span>
+                            </button>
+                            <button class="action-button info" onclick="openSettingsModal()">
+                                <span class="action-icon">⚙️</span>
+                                <span class="action-text">Settings</span>
+                            </button>
+                            <button class="action-button danger" onclick="openSendEmailModal()">
+                                <span class="action-icon">📧</span>
+                                <span class="action-text">Send Email</span>
+                            </button>
+                            <button class="action-button secondary" onclick="exportData()">
+                                <span class="action-icon">💾</span>
+                                <span class="action-text">Export Data</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals for Quick Actions -->
+
+    <!-- Add User Modal -->
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Add New User</h2>
+                <button class="close-modal" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm" onsubmit="submitAddUser(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userName">Full Name *</label>
+                            <input type="text" id="userName" required placeholder="Enter full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email *</label>
+                            <input type="email" id="userEmail" required placeholder="user@example.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userRole">Role *</label>
+                            <select id="userRole" required>
+                                <option value="">Select role</option>
+                                <option value="student">Student</option>
+                                <option value="instructor">Instructor</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="userPhone">Phone</label>
+                            <input type="tel" id="userPhone" placeholder="+1 234 567 8900">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="userBio">Bio</label>
+                        <textarea id="userBio" rows="3" placeholder="Brief description about the user"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal('addUserModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">Add User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Course Modal -->
+    <div class="modal" id="createCourseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📝 Create New Course</h2>
+                <button class="close-modal" onclick="closeModal('createCourseModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createCourseForm" onsubmit="submitCreateCourse(event)">
+                    <div class="form-group">
+                        <label for="courseName">Course Name *</label>
+                        <input type="text" id="courseName" required placeholder="e.g., Advanced JavaScript">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="courseCategory">Category *</label>
+                            <select id="courseCategory" required>
+                                <option value="">Select category</option>
+                                <option value="technical">Technical</option>
+                                <option value="management">Management</option>
+                                <option value="life-sciences">Life Sciences</option>
+                                <option value="non-technical">Non-Technical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="coursePrice">Price ($) *</label>
+                            <input type="number" id="coursePrice" required placeholder="299" min="0" step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="courseDuration">Duration (hours) *</label>
+                            <input type="number" id="courseDuration" required placeholder="40" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="courseLevel">Level *</label>
+                            <select id="courseLevel" required>
+                                <option value="">Select level</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseDescription">Description *</label>
+                        <textarea id="courseDescription" rows="4" required
+                            placeholder="Course description and learning outcomes"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary"
+                            onclick="closeModal('createCourseModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">Create Course</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Report Modal -->
+    <div class="modal" id="generateReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Generate Report</h2>
+                <button class="close-modal" onclick="closeModal('generateReportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="generateReportForm" onsubmit="submitGenerateReport(event)">
+                    <div class="form-group">
+                        <label for="reportType">Report Type *</label>
+                        <select id="reportType" required>
+                            <option value="">Select report type</option>
+                            <option value="users">User Analytics</option>
+                            <option value="revenue">Revenue Report</option>
+                            <option value="courses">Course Performance</option>
+                            <option value="enrollments">Enrollment Statistics</option>
+                            <option value="completions">Completion Rates</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportStartDate">Start Date *</label>
+                            <input type="date" id="reportStartDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportEndDate">End Date *</label>
+                            <input type="date" id="reportEndDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportFormat">Export Format *</label>
+                        <select id="reportFormat" required>
+                            <option value="">Select format</option>
+                            <option value="pdf">PDF Document</option>
+                            <option value="excel">Excel Spreadsheet</option>
+                            <option value="csv">CSV File</option>
+                            <option value="json">JSON Data</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="includeCharts"> Include Charts and Visualizations
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary"
+                            onclick="closeModal('generateReportModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">Generate Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Dashboard Settings</h2>
+                <button class="close-modal" onclick="closeModal('settingsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="settingsForm" onsubmit="submitSettings(event)">
+                    <h3 class="settings-section-title">Display Preferences</h3>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="darkMode" checked> Dark Mode
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="compactView"> Compact View
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="showAnimations" checked> Show Animations
+                        </label>
+                    </div>
+
+                    <h3 class="settings-section-title">Notifications</h3>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="emailNotifications" checked> Email Notifications
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="pushNotifications"> Push Notifications
+                        </label>
+                    </div>
+
+                    <h3 class="settings-section-title">Data Refresh</h3>
+                    <div class="form-group">
+                        <label for="refreshInterval">Auto-refresh Interval</label>
+                        <select id="refreshInterval">
+                            <option value="30">30 seconds</option>
+                            <option value="60" selected>1 minute</option>
+                            <option value="300">5 minutes</option>
+                            <option value="0">Manual only</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary"
+                            onclick="closeModal('settingsModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Settings</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Email Modal -->
+    <div class="modal" id="sendEmailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📧 Send Email</h2>
+                <button class="close-modal" onclick="closeModal('sendEmailModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sendEmailForm" onsubmit="submitSendEmail(event)">
+                    <div class="form-group">
+                        <label for="emailRecipients">Recipients *</label>
+                        <select id="emailRecipients" required>
+                            <option value="">Select recipients</option>
+                            <option value="all">All Users (2,847)</option>
+                            <option value="students">All Students (2,527)</option>
+                            <option value="instructors">All Instructors (98)</option>
+                            <option value="admins">All Admins (12)</option>
+                            <option value="active">Active Users Only (1,847)</option>
+                            <option value="premium">Premium Users (220)</option>
+                            <option value="custom">Custom List...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailSubject">Subject *</label>
+                        <input type="text" id="emailSubject" required placeholder="Email subject line">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailTemplate">Email Template</label>
+                        <select id="emailTemplate">
+                            <option value="">Start from scratch</option>
+                            <option value="welcome">Welcome Email</option>
+                            <option value="newsletter">Monthly Newsletter</option>
+                            <option value="announcement">Announcement</option>
+                            <option value="promotion">Promotional Offer</option>
+                            <option value="reminder">Course Reminder</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailMessage">Message *</label>
+                        <textarea id="emailMessage" rows="8" required
+                            placeholder="Type your email message here..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="scheduleEmail"> Schedule for later
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary"
+                            onclick="closeModal('sendEmailModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">Send Email</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div class="toast" id="successToast">
+        <div class="toast-icon">✅</div>
+        <div class="toast-message" id="toastMessage"></div>
+    </div>
+
+
+    <script src="analytics-dashboard.js"></script>
+</body>
+
+</html>

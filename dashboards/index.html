@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Demo - Skillumni</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #0ea5e9 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-card {
+            background: rgba(26, 31, 46, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #a855f7 100%);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-role {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-description {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: #22c55e;
+            font-weight: 700;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: linear-gradient(135deg, #0ea5e9 0%, #a855f7 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+        }
+
+        .info-section {
+            background: rgba(26, 31, 46, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #0ea5e9;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #0ea5e9;
+        }
+
+        .info-item h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #f8fafc;
+        }
+
+        .info-item p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .credentials {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .credentials code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            color: #0ea5e9;
+        }
+
+        .access-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .access-table th,
+        .access-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .access-table th {
+            background: rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+            color: #0ea5e9;
+        }
+
+        .access-table td {
+            color: #94a3b8;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-full {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .badge-department {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .badge-restricted {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Skillumni Dashboard System</h1>
+            <p>Multi-Role Platform Management System</p>
+        </div>
+
+        <div class="info-section">
+            <h2>📊 Access Control Overview</h2>
+            <table class="access-table">
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Access Level</th>
+                        <th>Permissions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Super Admin</strong></td>
+                        <td><span class="badge badge-full">Full Access</span></td>
+                        <td>Complete system control, all features</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Admin</strong></td>
+                        <td><span class="badge badge-department">Department Level</span></td>
+                        <td>Team management, lead assignment, reports</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Employee</strong></td>
+                        <td><span class="badge badge-restricted">Task-Based</span></td>
+                        <td>Assigned leads, daily tasks, activity logs</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Super Admin Card -->
+            <div class="dashboard-card">
+                <div class="card-icon">👑</div>
+                <h2 class="card-title">Super Admin Dashboard</h2>
+                <p class="card-role">Platform Owner Level</p>
+                <p class="card-description">
+                    Complete platform control with full read-write-delete access to all system features.
+                </p>
+                <ul class="features-list">
+                    <li>Global Overview & Analytics</li>
+                    <li>User & Role Management</li>
+                    <li>Course & Content Control</li>
+                    <li>Revenue & Finance</li>
+                    <li>Lead & CRM Control</li>
+                    <li>Employee Performance</li>
+                    <li>Platform Settings</li>
+                </ul>
+                <div class="credentials">
+                    <strong>Demo Credentials:</strong><br>
+                    Username: <code>admin</code><br>
+                    Password: <code>admin123</code>
+                </div>
+                <a href="super-admin.html" class="btn">Access Super Admin Dashboard →</a>
+            </div>
+
+            <!-- Admin Card -->
+            <div class="dashboard-card">
+                <div class="card-icon">👨‍💼</div>
+                <h2 class="card-title">Admin Dashboard</h2>
+                <p class="card-role">Operations / Team Lead Level</p>
+                <p class="card-description">
+                    Department-level control for operations managers and team leads.
+                </p>
+                <ul class="features-list">
+                    <li>Team Performance Overview</li>
+                    <li>Lead Management & Assignment</li>
+                    <li>Employee Monitoring</li>
+                    <li>Course Enrollment</li>
+                    <li>Reports & Analytics</li>
+                    <li>Communication Tools</li>
+                </ul>
+                <div class="credentials">
+                    <strong>Demo Credentials:</strong><br>
+                    Username: <code>manager</code><br>
+                    Password: <code>manager123</code>
+                </div>
+                <a href="admin.html" class="btn">Access Admin Dashboard →</a>
+            </div>
+
+            <!-- Employee Card -->
+            <div class="dashboard-card">
+                <div class="card-icon">👔</div>
+                <h2 class="card-title">Employee Dashboard</h2>
+                <p class="card-role">Execution Level</p>
+                <p class="card-description">
+                    Task-based interface for counselors, sales executives, and support staff.
+                </p>
+                <ul class="features-list">
+                    <li>Daily Assigned Leads (Max 20)</li>
+                    <li>Lead Interaction Panel</li>
+                    <li>Student Enrollment</li>
+                    <li>Task & Activity Log</li>
+                    <li>Support & Escalation</li>
+                    <li>Performance Tracking</li>
+                </ul>
+                <div class="credentials">
+                    <strong>Demo Credentials:</strong><br>
+                    Username: <code>employee</code><br>
+                    Password: <code>employee123</code>
+                </div>
+                <a href="employee.html" class="btn">Access Employee Dashboard →</a>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>🎨 Key Features</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>🌙 Dark Theme</h3>
+                    <p>Professional dark mode with modern glassmorphism design</p>
+                </div>
+                <div class="info-item">
+                    <h3>📊 Analytics</h3>
+                    <p>Real-time charts and metrics using Chart.js</p>
+                </div>
+                <div class="info-item">
+                    <h3>🔒 Secure</h3>
+                    <p>Role-based access control with session management</p>
+                </div>
+                <div class="info-item">
+                    <h3>📱 Responsive</h3>
+                    <p>Mobile-friendly design that works on all devices</p>
+                </div>
+                <div class="info-item">
+                    <h3>⚡ Fast</h3>
+                    <p>Optimized performance with lazy loading</p>
+                </div>
+                <div class="info-item">
+                    <h3>🎯 Intuitive</h3>
+                    <p>User-friendly interface with smooth animations</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>📚 Documentation</h2>
+            <p style="color: #94a3b8; margin-bottom: 1rem;">
+                For detailed documentation, setup instructions, and API reference, please refer to the README.md file in
+                the dashboards directory.
+            </p>
+            <a href="README.md" class="btn" style="max-width: 300px;">View Documentation →</a>
+        </div>
+    </div>
+</body>
+
+</html>

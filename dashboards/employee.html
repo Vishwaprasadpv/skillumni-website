@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - Skillumni</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="dashboard-common.css">
+    <link rel="stylesheet" href="employee.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <span class="logo-icon">🎓</span>
+                <h2 class="logo-text">Skillumni</h2>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar">EM</div>
+            <div class="user-info">
+                <h3 id="userName">Employee</h3>
+                <span class="user-role">Sales Executive</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <span class="icon">📊</span>
+                <span class="text">My Dashboard</span>
+            </a>
+            <a href="#leads" class="nav-item" data-section="leads">
+                <span class="icon">🎯</span>
+                <span class="text">My Leads</span>
+            </a>
+            <a href="#enrollment" class="nav-item" data-section="enrollment">
+                <span class="icon">📚</span>
+                <span class="text">Student Enrollment</span>
+            </a>
+            <a href="#activity" class="nav-item" data-section="activity">
+                <span class="icon">📋</span>
+                <span class="text">Activity Log</span>
+            </a>
+            <a href="#support" class="nav-item" data-section="support">
+                <span class="icon">🆘</span>
+                <span class="text">Support</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">
+                <span class="icon">🚪</span>
+                <span class="text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title" id="pageTitle">My Dashboard</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="time-display">
+                    <span id="currentTime"></span>
+                </div>
+                <button class="notification-btn">
+                    <span class="icon">🔔</span>
+                    <span class="badge">5</span>
+                </button>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=Employee&background=0ea5e9&color=fff" alt="User" class="user-avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="content-section active" id="dashboard-section">
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <h2>Welcome back, <span id="employeeName">Employee</span>! 👋</h2>
+                    <p>Here's your performance summary for today</p>
+                </div>
+                <div class="welcome-date">
+                    <div class="date-display" id="dateDisplay"></div>
+                </div>
+            </div>
+
+            <!-- Daily Stats -->
+            <div class="daily-stats-grid">
+                <div class="daily-stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Today's Leads</div>
+                        <div class="stat-value">18<span class="stat-max">/20</span></div>
+                        <div class="stat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="daily-stat-card">
+                    <div class="stat-icon">📞</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Calls Made</div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-change positive">↑ 6 from yesterday</div>
+                    </div>
+                </div>
+
+                <div class="daily-stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Conversions</div>
+                        <div class="stat-value">4</div>
+                        <div class="stat-change positive">↑ 2 from yesterday</div>
+                    </div>
+                </div>
+
+                <div class="daily-stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Follow-ups</div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-change neutral">→ Same as yesterday</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Progress -->
+            <div class="target-progress-card">
+                <div class="card-header">
+                    <h3>🎯 Daily Target Progress</h3>
+                    <span class="target-percentage">80%</span>
+                </div>
+                <div class="target-items">
+                    <div class="target-item">
+                        <div class="target-info">
+                            <span class="target-name">Conversion Target</span>
+                            <span class="target-count">4/5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill success" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-info">
+                            <span class="target-name">Call Target</span>
+                            <span class="target-count">24/30</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-info">
+                            <span class="target-name">Follow-up Target</span>
+                            <span class="target-count">12/15</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill warning" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Follow-up Reminders -->
+            <div class="reminders-card">
+                <div class="card-header">
+                    <h3>⏰ Follow-up Reminders</h3>
+                    <span class="reminder-count">5 pending</span>
+                </div>
+                <div class="reminders-list" id="remindersList">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- My Leads Section -->
+        <section class="content-section" id="leads-section">
+            <div class="section-header">
+                <h2>My Leads (18/20)</h2>
+                <div class="header-actions">
+                    <select class="filter-select">
+                        <option>All Leads</option>
+                        <option>New</option>
+                        <option>Contacted</option>
+                        <option>Interested</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Leads Grid -->
+            <div class="leads-grid" id="leadsGrid">
+                <!-- Will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Student Enrollment Section -->
+        <section class="content-section" id="enrollment-section">
+            <div class="section-header">
+                <h2>Student Enrollment</h2>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="openEnrollmentForm()">
+                        <span>➕</span> New Enrollment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enrollment Form -->
+            <div class="enrollment-form-card">
+                <h3>📝 Enroll Student</h3>
+                <form id="enrollmentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" class="form-input" placeholder="Enter student name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" class="form-input" placeholder="Enter email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" class="form-input" placeholder="Enter phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Course *</label>
+                            <select class="form-input" required>
+                                <option value="">Select course</option>
+                                <option>Artificial Intelligence</option>
+                                <option>Full Stack Development</option>
+                                <option>Data Science</option>
+                                <option>Digital Marketing</option>
+                                <option>Cloud Computing</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fee Amount *</label>
+                            <input type="text" class="form-input" placeholder="₹" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Status *</label>
+                            <select class="form-input" required>
+                                <option>Pending</option>
+                                <option>Partial</option>
+                                <option>Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Documents</label>
+                        <div class="file-upload">
+                            <input type="file" id="fileUpload" multiple>
+                            <label for="fileUpload" class="file-upload-label">
+                                <span>📎 Choose files or drag here</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Enroll Student</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Recent Enrollments -->
+            <div class="recent-enrollments-card">
+                <h3>Recent Enrollments</h3>
+                <div class="enrollments-list" id="enrollmentsList">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity Log Section -->
+        <section class="content-section" id="activity-section">
+            <div class="section-header">
+                <h2>Activity Log</h2>
+                <div class="header-actions">
+                    <select class="time-filter">
+                        <option>Today</option>
+                        <option>This Week</option>
+                        <option>This Month</option>
+                    </select>
+                    <button class="btn-secondary">
+                        <span>📥</span> Export
+                    </button>
+                </div>
+            </div>
+
+            <!-- Activity Stats -->
+            <div class="activity-stats-grid">
+                <div class="activity-stat">
+                    <div class="stat-icon">📞</div>
+                    <div class="stat-value">234</div>
+                    <div class="stat-label">Total Calls</div>
+                </div>
+                <div class="activity-stat">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Messages Sent</div>
+                </div>
+                <div class="activity-stat">
+                    <div class="stat-icon">📧</div>
+                    <div class="stat-value">89</div>
+                    <div class="stat-label">Emails Sent</div>
+                </div>
+                <div class="activity-stat">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value">45h</div>
+                    <div class="stat-label">Active Time</div>
+                </div>
+            </div>
+
+            <!-- Activity Timeline -->
+            <div class="activity-timeline-card">
+                <h3>📋 Activity Timeline</h3>
+                <div class="timeline" id="activityTimeline">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Section -->
+        <section class="content-section" id="support-section">
+            <div class="section-header">
+                <h2>Support & Escalation</h2>
+            </div>
+
+            <div class="support-grid">
+                <!-- Raise Ticket -->
+                <div class="support-card">
+                    <div class="support-icon">🎫</div>
+                    <h3>Raise Ticket</h3>
+                    <p>Need help? Create a support ticket for admin assistance</p>
+                    <button class="btn-primary" onclick="openTicketModal()">Create Ticket</button>
+                </div>
+
+                <!-- Flag Priority Lead -->
+                <div class="support-card">
+                    <div class="support-icon">🚩</div>
+                    <h3>Flag Priority Lead</h3>
+                    <p>Mark important leads for immediate admin attention</p>
+                    <button class="btn-primary" onclick="flagLead()">Flag Lead</button>
+                </div>
+
+                <!-- Quick Help -->
+                <div class="support-card">
+                    <div class="support-icon">❓</div>
+                    <h3>Quick Help</h3>
+                    <p>Access FAQs and common solutions</p>
+                    <button class="btn-primary" onclick="openHelp()">View Help</button>
+                </div>
+            </div>
+
+            <!-- My Tickets -->
+            <div class="tickets-card">
+                <h3>My Support Tickets</h3>
+                <div class="tickets-list" id="ticketsList">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="dashboard-common.js"></script>
+    <script src="employee.js"></script>
+</body>
+</html>

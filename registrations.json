@@ -1,0 +1,168 @@
+{
+    "registrations": [
+        {
+            "id": 1737300000001,
+            "fullName": "Rahul Kumar",
+            "collegeEmail": "rahul.kumar@college.edu",
+            "personalEmail": "rahul@gmail.com",
+            "contactNumber": "+91 9876543210",
+            "whatsappNumber": "+91 9876543210",
+            "collegeName": "ABC Engineering College",
+            "qualification": "Undergraduate",
+            "branch": "Computer Science",
+            "academicStatus": "3rd Year",
+            "domains": [
+                "Full Stack Web Development with AI"
+            ],
+            "learningMonth": "January",
+            "careerGoal": "I want to become a full stack developer and work on innovative projects",
+            "language": "English",
+            "classRep": "NA",
+            "timestamp": "2025-01-19T10:00:00.000Z"
+        },
+        {
+            "id": 1737300000002,
+            "fullName": "Priya Sharma",
+            "collegeEmail": "priya.sharma@college.edu",
+            "personalEmail": "priya@gmail.com",
+            "contactNumber": "+91 9876543211",
+            "whatsappNumber": "+91 9876543211",
+            "collegeName": "XYZ Institute of Technology",
+            "qualification": "Undergraduate",
+            "branch": "Information Technology",
+            "academicStatus": "2nd Year",
+            "domains": [
+                "Data Science & Machine Learning",
+                "Full Stack Web Development with AI"
+            ],
+            "learningMonth": "February",
+            "careerGoal": "I aspire to become a data scientist and work on AI-powered solutions",
+            "language": "English",
+            "classRep": "Amit Patel",
+            "timestamp": "2025-01-19T11:30:00.000Z"
+        },
+        {
+            "id": 1737300000003,
+            "fullName": "Arjun Reddy",
+            "collegeEmail": "arjun.reddy@college.edu",
+            "personalEmail": "arjun@gmail.com",
+            "contactNumber": "+91 9876543212",
+            "whatsappNumber": "+91 9876543212",
+            "collegeName": "PQR College of Engineering",
+            "qualification": "Postgraduate",
+            "branch": "Computer Science",
+            "academicStatus": "1st Year",
+            "domains": [
+                "Cybersecurity & Ethical Hacking"
+            ],
+            "learningMonth": "January",
+            "careerGoal": "I want to specialize in cybersecurity and protect organizations from cyber threats",
+            "language": "English",
+            "classRep": "NA",
+            "timestamp": "2025-01-19T14:15:00.000Z"
+        },
+        {
+            "id": 1737300000004,
+            "fullName": "Sneha Patel",
+            "collegeEmail": "sneha.patel@college.edu",
+            "personalEmail": "sneha@gmail.com",
+            "contactNumber": "+91 9876543213",
+            "whatsappNumber": "+91 9876543213",
+            "collegeName": "ABC Engineering College",
+            "qualification": "Undergraduate",
+            "branch": "Electronics and Communication",
+            "academicStatus": "4th Year",
+            "domains": [
+                "Mobile App Development",
+                "UI/UX Design"
+            ],
+            "learningMonth": "March",
+            "careerGoal": "I want to become a mobile app developer and create user-friendly applications",
+            "language": "Hindi",
+            "classRep": "Rajesh Kumar",
+            "timestamp": "2025-01-19T16:45:00.000Z"
+        },
+        {
+            "id": 1737300000005,
+            "fullName": "Vikram Singh",
+            "collegeEmail": "vikram.singh@college.edu",
+            "personalEmail": "vikram@gmail.com",
+            "contactNumber": "+91 9876543214",
+            "whatsappNumber": "+91 9876543214",
+            "collegeName": "LMN University",
+            "qualification": "Undergraduate",
+            "branch": "Mechanical Engineering",
+            "academicStatus": "3rd Year",
+            "domains": [
+                "Cloud Computing & DevOps"
+            ],
+            "learningMonth": "February",
+            "careerGoal": "I want to transition into tech and become a DevOps engineer",
+            "language": "English",
+            "classRep": "NA",
+            "timestamp": "2025-01-20T09:20:00.000Z"
+        },
+        {
+            "id": 1737300000006,
+            "fullName": "Ananya Iyer",
+            "collegeEmail": "ananya.iyer@college.edu",
+            "personalEmail": "ananya@gmail.com",
+            "contactNumber": "+91 9876543215",
+            "whatsappNumber": "+91 9876543215",
+            "collegeName": "XYZ Institute of Technology",
+            "qualification": "Undergraduate",
+            "branch": "Computer Science",
+            "academicStatus": "2nd Year",
+            "domains": [
+                "Full Stack Web Development with AI",
+                "Data Science & Machine Learning"
+            ],
+            "learningMonth": "January",
+            "careerGoal": "I want to work on AI-powered web applications and contribute to innovative startups",
+            "language": "English",
+            "classRep": "Karthik Menon",
+            "timestamp": "2025-01-20T11:00:00.000Z"
+        },
+        {
+            "id": 1737300000007,
+            "fullName": "Rohan Mehta",
+            "collegeEmail": "rohan.mehta@college.edu",
+            "personalEmail": "rohan@gmail.com",
+            "contactNumber": "+91 9876543216",
+            "whatsappNumber": "+91 9876543216",
+            "collegeName": "PQR College of Engineering",
+            "qualification": "Undergraduate",
+            "branch": "Information Technology",
+            "academicStatus": "3rd Year",
+            "domains": [
+                "Blockchain Development"
+            ],
+            "learningMonth": "March",
+            "careerGoal": "I want to become a blockchain developer and work on decentralized applications",
+            "language": "English",
+            "classRep": "NA",
+            "timestamp": "2025-01-20T13:30:00.000Z"
+        },
+        {
+            "id": 1737300000008,
+            "fullName": "Kavya Nair",
+            "collegeEmail": "kavya.nair@college.edu",
+            "personalEmail": "kavya@gmail.com",
+            "contactNumber": "+91 9876543217",
+            "whatsappNumber": "+91 9876543217",
+            "collegeName": "ABC Engineering College",
+            "qualification": "Undergraduate",
+            "branch": "Computer Science",
+            "academicStatus": "1st Year",
+            "domains": [
+                "UI/UX Design",
+                "Full Stack Web Development with AI"
+            ],
+            "learningMonth": "February",
+            "careerGoal": "I want to become a UI/UX designer and create beautiful, intuitive interfaces",
+            "language": "English",
+            "classRep": "Deepak Sharma",
+            "timestamp": "2025-01-20T15:45:00.000Z"
+        }
+    ]
+}

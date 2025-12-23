@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Skillumni Student Registration - Join India's most trusted online training platform. Build skills, gain experience, and launch your career.">
+    <title>Student Registration - Skillumni</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .registration-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            padding-bottom: var(--spacing-3xl);
+        }
+
+        .registration-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            filter: blur(50px);
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-section .tagline {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-normal);
+        }
+
+        /* Premium subtle border animation on hover */
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-section {
+            margin-bottom: var(--spacing-2xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+            color: var(--text-primary);
+        }
+
+        .section-title .icon {
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--accent-primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group label .required {
+            color: #f472b6;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            transition: var(--transition-normal);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+        }
+
+        /* Checkbox & Radio Styling */
+        .choice-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-sm);
+        }
+
+        .choice-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .choice-card input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .choice-content {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            transition: var(--transition-normal);
+        }
+
+        .choice-card input:checked~.choice-content {
+            background: rgba(14, 165, 233, 0.15);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+
+        .choice-card:hover .choice-content {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Submit Button */
+        .submit-container {
+            text-align: center;
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .btn-submit {
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--glow-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: skewX(-20deg) translateX(-150%);
+            transition: 0.5s;
+        }
+
+        .btn-submit:hover::after {
+            transform: skewX(-20deg) translateX(150%);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-strong);
+        }
+
+        /* Info Boxes */
+        .info-card {
+            background: rgba(112, 0, 255, 0.1);
+            border: 1px solid rgba(112, 0, 255, 0.3);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: flex-start;
+        }
+
+        .info-card i {
+            color: var(--accent-secondary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">Skillumni</a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="dropdown">
+                    <a href="all-courses.html" class="nav-link dropdown-toggle">Classes <span class="arrow">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <h4>Technical</h4>
+                            <a href="courses/artificial-intelligence.html" class="dropdown-item">Artificial
+                                Intelligence</a>
+                            <a href="courses/cloud-computing.html" class="dropdown-item">Cloud Computing</a>
+                            <a href="courses/cybersecurity.html" class="dropdown-item">Cybersecurity</a>
+                            <a href="courses/data-science.html" class="dropdown-item">Data Science</a>
+                            <a href="courses/full-stack-web-development.html" class="dropdown-item">Full Stack Web
+                                Development</a>
+                            <a href="courses/machine-learning.html" class="dropdown-item">Machine Learning</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Management</h4>
+                            <a href="#" class="dropdown-item">Business Analytics</a>
+                            <a href="#" class="dropdown-item">Finance Management</a>
+                            <a href="#" class="dropdown-item">Human Resources Management</a>
+                            <a href="#" class="dropdown-item">Stock Market</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Life Sciences</h4>
+                            <a href="#" class="dropdown-item">Clinical Research</a>
+                            <a href="#" class="dropdown-item">Biotechnology</a>
+                            <a href="#" class="dropdown-item">Genetic Engineering</a>
+                            <a href="#" class="dropdown-item">Investment Strategies</a>
+                            <a href="#" class="dropdown-item">Nanotechnology</a>
+                            <a href="#" class="dropdown-item">Psychology</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Non-Technical</h4>
+                            <a href="#" class="dropdown-item">AutoCAD</a>
+                            <a href="#" class="dropdown-item">Electric Vehicle Design</a>
+                            <a href="#" class="dropdown-item">Embedded Systems</a>
+                            <a href="#" class="dropdown-item">VLSI</a>
+                            <a href="#" class="dropdown-item">Robotics & Automation</a>
+                            <a href="#" class="dropdown-item">UI/UX Design</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="index.html#mentors" class="nav-link">Mentors</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="index.html#about" class="nav-link">About Us</a></li>
+                <li><a href="register.html" class="btn btn-primary">Register Now</a></li>
+            </ul>
+
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="registration-page">
+        <div class="registration-container">
+            <!-- Hero -->
+            <div class="hero-section">
+                <h1>Unlock Your Future</h1>
+                <p class="tagline">Join thousands of students transforming their careers with Skillumni. Expert-led
+                    training, hands-on projects, and direct industry pathways await.</p>
+            </div>
+
+            <div class="glass-card">
+                <!-- Info Banner -->
+                <div class="info-card">
+                    <i>💡</i>
+                    <div>
+                        <h4 style="margin-bottom: 0.2rem; color: var(--text-primary);">Why Register?</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                            Get access to industry-standard curriculum, mentorship from top professionals, and lifetime
+                            career support.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="registrationForm" onsubmit="handleRegistrationSubmit(event)">
+                    <!-- Personal Info -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="icon">👤</span>
+                            <h3>Personal Information</h3>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name <span class="required">*</span></label>
+                            <input type="text" name="fullName" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>College Email ID <span class="required">*</span></label>
+                                <input type="email" name="collegeEmail" class="form-control"
+                                    placeholder="john@college.edu" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Personal Email ID <span class="required">*</span></label>
+                                <input type="email" name="personalEmail" class="form-control"
+                                    placeholder="john.doe@gmail.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Contact Number <span class="required">*</span></label>
+                                <input type="tel" name="contactNumber" class="form-control"
+                                    placeholder="+91 99999 99999" required>
+                            </div>
+                            <div class="form-group">
+                                <label>WhatsApp Number <span class="required">*</span></label>
+                                <input type="tel" name="whatsappNumber" class="form-control"
+                                    placeholder="+91 99999 99999" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="icon">🎓</span>
+                            <h3>Educational Details</h3>
+                        </div>
+                        <div class="form-group">
+                            <label>College Name <span class="required">*</span></label>
+                            <input type="text" name="collegeName" class="form-control"
+                                placeholder="University of Technology" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Qualification <span class="required">*</span></label>
+                            <div class="choice-group">
+                                <label class="choice-card">
+                                    <input type="radio" name="qualification" value="undergraduate" required>
+                                    <div class="choice-content">Undergraduate (B.E/B.Tech)</div>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="radio" name="qualification" value="postgraduate">
+                                    <div class="choice-content">Postgraduate (M.Tech/MBA)</div>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="radio" name="qualification" value="diploma">
+                                    <div class="choice-content">Diploma</div>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="radio" name="qualification" value="other">
+                                    <div class="choice-content">Other</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Branch / Stream <span class="required">*</span></label>
+                                <input type="text" name="branch" class="form-control" placeholder="ex. Computer Science"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label>Current Year <span class="required">*</span></label>
+                                <select name="academicStatus" class="form-control" required>
+                                    <option value="" disabled selected>Select Year</option>
+                                    <option value="1st">1st Year</option>
+                                    <option value="2nd">2nd Year</option>
+                                    <option value="3rd">3rd Year</option>
+                                    <option value="4th">4th Year</option>
+                                    <option value="graduated">Graduated</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Domain -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="icon">🚀</span>
+                            <h3>Domain of Interest</h3>
+                        </div>
+                        <div class="form-group">
+                            <label style="margin-bottom: 1rem; display: block;">Select your preferred career path <span
+                                    class="required">*</span></label>
+                            <div class="choice-group" style="grid-template-columns: 1fr;">
+                                <label class="choice-card">
+                                    <input type="checkbox" name="domain" value="fullstack-ai">
+                                    <div class="choice-content">🌐 Full Stack Web Development with AI</div>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="checkbox" name="domain" value="datascience">
+                                    <div class="choice-content">📊 Data Science with Python & AI</div>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="checkbox" name="domain" value="cloud">
+                                    <div class="choice-content">☁️ Cloud Computing with AWS/Azure</div>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="checkbox" name="domain" value="cybersecurity">
+                                    <div class="choice-content">🔒 Cyber Security & Ethical Hacking</div>
+                                </label>
+                                <label class="choice-card">
+                                    <input type="checkbox" name="domain" value="ml-ai">
+                                    <div class="choice-content">🤖 Machine Learning & AI</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="icon">⚙️</span>
+                            <h3>Preferences</h3>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Preferred Start Month <span class="required">*</span></label>
+                                <select name="startMonth" class="form-control" required>
+                                    <option value="">Select Month</option>
+                                    <option value="jan">January 2025</option>
+                                    <option value="feb">February 2025</option>
+                                    <option value="mar">March 2025</option>
+                                    <option value="apr">April 2025</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Language <span class="required">*</span></label>
+                                <select name="language" class="form-control" required>
+                                    <option value="english">English</option>
+                                    <option value="hindi">Hindi</option>
+                                    <option value="kannada">Kannada</option>
+                                    <option value="tamil">Tamil</option>
+                                    <option value="telugu">Telugu</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Career Goal / Motivation</label>
+                            <textarea name="careerGoal" class="form-control" rows="3"
+                                placeholder="I want to build a career in..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Referrals -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="icon">🤝</span>
+                            <h3>Referral Info</h3>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Class Rep Name </label>
+                                <input type="text" name="classRep" class="form-control"
+                                    placeholder="Name (if applicable)">
+                            </div>
+                            <div class="form-group">
+                                <label>Referral Code / Name</label>
+                                <input type="text" name="referral" class="form-control" placeholder="Optional">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="submit-container">
+                        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">
+                            By registering, you agree to our Terms & Conditions and Privacy Policy.
+                        </p>
+                        <button type="submit" class="btn-submit">Register Now</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Skillumni</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">India's most trusted online training &
+                        bootcamp platform helping students, graduates, and professionals master in-demand skills.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#courses">Courses</a></li>
+                        <li><a href="index.html#mentors">Mentors</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li>support@skillumni.com</li>
+                        <li>+91 63611 64382</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Skillumni. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        async function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('.btn-submit');
+            const originalText = submitBtn.innerText;
+
+            const formData = new FormData(form);
+            const data = {};
+
+            // Handle Checkboxes for Domain
+            const checkboxes = form.querySelectorAll('input[name="domain"]:checked');
+            if (checkboxes.length === 0) {
+                alert('Please select at least one Domain of Interest.');
+                return;
+            }
+            data.domain = Array.from(checkboxes).map(cb => cb.value);
+
+            // Collect other fields
+            for (let [key, value] of formData.entries()) {
+                if (key !== 'domain') {
+                    data[key] = value;
+                }
+            }
+
+            // Create Registration Object
+            const registration = {
+                id: Date.now(), // Generate a unique ID (timestamp-based)
+                fullName: data.fullName,
+                collegeName: data.collegeName,
+                collegeEmail: data.collegeEmail,
+                personalEmail: data.personalEmail,
+                contactNumber: data.contactNumber,
+                whatsappNumber: data.whatsappNumber,
+                qualification: data.qualification,
+                branch: data.branch,
+                academicStatus: data.academicStatus || data.startMonth, // fallback if inconsistent names
+                domain: data.domain,
+                startMonth: data.startMonth,
+                language: data.language,
+                careerGoal: data.careerGoal,
+                classRep: data.classRep,
+                referral: data.referral,
+                registrationDate: new Date().toISOString()
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = '⏳ Submitting...';
+
+            try {
+                // Simulate network delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Save to localStorage (Simulating Backend)
+                const existingRegistrations = JSON.parse(localStorage.getItem('skillumniRegistrations')) || [];
+                existingRegistrations.unshift(registration); // Add to the top
+                localStorage.setItem('skillumniRegistrations', JSON.stringify(existingRegistrations));
+
+                // Success State
+                submitBtn.innerText = '✅ Registered Successfully!';
+                submitBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                submitBtn.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.4)';
+
+                setTimeout(() => {
+                    form.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.style.boxShadow = '';
+
+                    if (confirm('Registration Successful! Would you like to view the Dashboard now?')) {
+                        // Bypass login for demo
+                        localStorage.setItem('adminSession', JSON.stringify({ username: 'Admin', loggedIn: true }));
+                        window.location.href = 'dashboard.html';
+                    }
+                }, 500);
+
+            } catch (error) {
+                console.error('Registration error:', error);
+                alert('An error occurred during registration. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+            }
+        }
+    </script>
+</body>
+
+</html>

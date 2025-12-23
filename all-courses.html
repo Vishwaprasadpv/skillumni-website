@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore all courses at Skillumni - Technical, Management, Life Sciences, and Non-Technical programs. Master in-demand skills with expert-led training.">
+    <title>All Courses - Skillumni</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .all-courses-page {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--spacing-3xl);
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .page-header h1 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-2xl);
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.875rem 2rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .filter-tab.active {
+            background: var(--accent-gradient);
+            border-color: var(--accent-primary);
+            color: white;
+            box-shadow: var(--glow-primary);
+        }
+
+        .category-section {
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .category-header h2 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .category-count {
+            margin-left: auto;
+            padding: 0.5rem 1.5rem;
+            background: var(--secondary-bg);
+            border-radius: var(--radius-lg);
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg), var(--glow-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .course-card-header {
+            height: 180px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+        }
+
+        .course-card-body {
+            padding: var(--spacing-xl);
+        }
+
+        .course-title {
+            font-size: 1.4rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .course-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--secondary-bg);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .course-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-md);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .course-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .original-price {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .view-course-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .view-course-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-primary);
+        }
+
+        .stats-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-3xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: var(--spacing-lg);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-tabs {
+                flex-direction: column;
+            }
+
+            .filter-tab {
+                width: 100%;
+            }
+
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .category-count {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">Skillumni</a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="dropdown">
+                    <a href="all-courses.html" class="nav-link dropdown-toggle">Classes <span class="arrow">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <h4>Technical</h4>
+                            <a href="courses/artificial-intelligence.html" class="dropdown-item">Artificial
+                                Intelligence</a>
+                            <a href="courses/cloud-computing.html" class="dropdown-item">Cloud Computing</a>
+                            <a href="courses/cybersecurity.html" class="dropdown-item">Cybersecurity</a>
+                            <a href="courses/data-science.html" class="dropdown-item">Data Science</a>
+                            <a href="courses/full-stack-web-development.html" class="dropdown-item">Full Stack Web
+                                Development</a>
+                            <a href="courses/machine-learning.html" class="dropdown-item">Machine Learning</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Management</h4>
+                            <a href="courses/business-analytics.html" class="dropdown-item">Business Analytics</a>
+                            <a href="courses/finance-management.html" class="dropdown-item">Finance Management</a>
+                            <a href="courses/human-resources-management.html" class="dropdown-item">Human Resources
+                                Management</a>
+                            <a href="courses/stock-market.html" class="dropdown-item">Stock Market</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Life Sciences</h4>
+                            <a href="courses/clinical-research.html" class="dropdown-item">Clinical Research</a>
+                            <a href="courses/biotechnology.html" class="dropdown-item">Biotechnology</a>
+                            <a href="courses/genetic-engineering.html" class="dropdown-item">Genetic Engineering</a>
+                            <a href="courses/investment-strategies.html" class="dropdown-item">Investment Strategies</a>
+                            <a href="courses/nanotechnology.html" class="dropdown-item">Nanotechnology</a>
+                            <a href="courses/psychology.html" class="dropdown-item">Psychology</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Non-Technical</h4>
+                            <a href="courses/autocad.html" class="dropdown-item">AutoCAD</a>
+                            <a href="courses/electric-vehicle-design.html" class="dropdown-item">Electric Vehicle
+                                Design</a>
+                            <a href="courses/embedded-systems.html" class="dropdown-item">Embedded Systems</a>
+                            <a href="courses/vlsi.html" class="dropdown-item">VLSI</a>
+                            <a href="courses/robotics-automation.html" class="dropdown-item">Robotics & Automation</a>
+                            <a href="courses/ui-ux-design.html" class="dropdown-item">UI/UX Design</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="index.html#mentors" class="nav-link">Mentors</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="register.html" class="btn btn-primary">Apply Now</a></li>
+            </ul>
+
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ALL COURSES PAGE CONTENT -->
+    <section class="all-courses-page">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>All Courses</h1>
+                <p>Explore our comprehensive range of industry-focused courses designed to transform your career. From
+                    technical skills to management expertise, we have everything you need to succeed.</p>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Total Courses</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15K+</span>
+                        <span class="stat-label">Students Enrolled</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Average Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Hiring Partners</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-category="all">All Courses</button>
+                <button class="filter-tab" data-category="technical">💻 Technical</button>
+                <button class="filter-tab" data-category="management">📊 Management</button>
+                <button class="filter-tab" data-category="life-sciences">🧬 Life Sciences</button>
+                <button class="filter-tab" data-category="non-technical">⚙️ Non-Technical</button>
+            </div>
+
+            <!-- Technical Courses -->
+            <div class="category-section" data-category="technical">
+                <div class="category-header">
+                    <div class="category-icon">💻</div>
+                    <h2>Technical Courses</h2>
+                    <span class="category-count">6 Courses</span>
+                </div>
+                <div class="courses-grid">
+                    <!-- Artificial Intelligence -->
+                    <div class="course-card" onclick="window.location.href='courses/artificial-intelligence.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            🤖
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Artificial Intelligence</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.8</span>
+                                <span class="meta-badge">👥 1,500 students</span>
+                                <span class="meta-badge">⏱️ 35 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Master AI from basics to advanced. Learn ML, deep learning, neural networks, and
+                                real-world applications in vision, NLP, and automation.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cloud Computing -->
+                    <div class="course-card" onclick="window.location.href='courses/cloud-computing.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            ☁️
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Cloud Computing</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.7</span>
+                                <span class="meta-badge">👥 1,200 students</span>
+                                <span class="meta-badge">⏱️ 40 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Learn AWS, Azure, and Google Cloud. Master cloud architecture, DevOps, and build
+                                scalable solutions with industry certifications.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cybersecurity -->
+                    <div class="course-card" onclick="window.location.href='courses/cybersecurity.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            🔒
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Cybersecurity</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.9</span>
+                                <span class="meta-badge">👥 980 students</span>
+                                <span class="meta-badge">⏱️ 45 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Become a cybersecurity expert. Learn ethical hacking, penetration testing, and security
+                                operations. Prepare for CEH certification.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Science -->
+                    <div class="course-card" onclick="window.location.href='courses/data-science.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            📊
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Data Science</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.8</span>
+                                <span class="meta-badge">👥 1,800 students</span>
+                                <span class="meta-badge">⏱️ 50 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Transform data into insights. Master Python, ML, statistical analysis, and data
+                                visualization with real-world projects.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Stack Web Development -->
+                    <div class="course-card" onclick="window.location.href='courses/full-stack-web-development.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            🌐
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Full Stack Web Development</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.7</span>
+                                <span class="meta-badge">👥 2,100 students</span>
+                                <span class="meta-badge">⏱️ 60 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Become a full stack developer. Learn React, Node.js, databases, and build complete web
+                                applications from scratch.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Machine Learning -->
+                    <div class="course-card" onclick="window.location.href='courses/machine-learning.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            🧠
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Machine Learning</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.9</span>
+                                <span class="meta-badge">👥 1,600 students</span>
+                                <span class="meta-badge">⏱️ 45 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Master ML algorithms, deep learning, and neural networks. Build predictive models with
+                                TensorFlow and deploy in production.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Management Courses -->
+            <div class="category-section" data-category="management">
+                <div class="category-header">
+                    <div class="category-icon">📊</div>
+                    <h2>Management Courses</h2>
+                    <span class="category-count">4 Courses</span>
+                </div>
+                <div class="courses-grid">
+                    <!-- Business Analytics -->
+                    <div class="course-card" onclick="window.location.href='courses/business-analytics.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            📈
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Business Analytics</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.6</span>
+                                <span class="meta-badge">👥 850 students</span>
+                                <span class="meta-badge">⏱️ 35 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Transform business data into insights. Learn Excel, SQL, Power BI, and make data-driven
+                                strategic decisions.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finance Management -->
+                    <div class="course-card" onclick="window.location.href='courses/finance-management.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            💰
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Finance Management</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.7</span>
+                                <span class="meta-badge">👥 720 students</span>
+                                <span class="meta-badge">⏱️ 30 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Master financial analysis, investment planning, risk management, and corporate finance
+                                for strategic decision-making.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Human Resources Management -->
+                    <div class="course-card" onclick="window.location.href='courses/human-resources-management.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            👥
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Human Resources Management</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.5</span>
+                                <span class="meta-badge">👥 650 students</span>
+                                <span class="meta-badge">⏱️ 32 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Become an effective HR professional. Learn recruitment, performance management, employee
+                                relations, and HR analytics.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stock Market -->
+                    <div class="course-card" onclick="window.location.href='courses/stock-market.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            📉
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Stock Market</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.8</span>
+                                <span class="meta-badge">👥 1,100 students</span>
+                                <span class="meta-badge">⏱️ 28 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Master stock market trading and investing. Learn technical and fundamental analysis,
+                                trading strategies, and wealth creation.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Life Sciences Courses -->
+            <div class="category-section" data-category="life-sciences">
+                <div class="category-header">
+                    <div class="category-icon">🧬</div>
+                    <h2>Life Sciences Courses</h2>
+                    <span class="category-count">6 Courses</span>
+                </div>
+                <div class="courses-grid">
+                    <!-- Clinical Research -->
+                    <div class="course-card" onclick="window.location.href='courses/clinical-research.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            🔬
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Clinical Research</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.6</span>
+                                <span class="meta-badge">👥 450 students</span>
+                                <span class="meta-badge">⏱️ 38 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Enter clinical research with training in trial design, GCP guidelines, regulatory
+                                compliance, and data management.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biotechnology -->
+                    <div class="course-card" onclick="window.location.href='courses/biotechnology.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            🧫
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Biotechnology</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.7</span>
+                                <span class="meta-badge">👥 520 students</span>
+                                <span class="meta-badge">⏱️ 42 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Explore biotechnology with molecular biology, genetic engineering, and applications in
+                                medicine and agriculture.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Genetic Engineering -->
+                    <div class="course-card" onclick="window.location.href='courses/genetic-engineering.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            🧬
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Genetic Engineering</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.8</span>
+                                <span class="meta-badge">👥 380 students</span>
+                                <span class="meta-badge">⏱️ 40 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Master genetic engineering with CRISPR, gene therapy, synthetic biology, and
+                                applications in medicine and research.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Investment Strategies -->
+                    <div class="course-card" onclick="window.location.href='courses/investment-strategies.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            💎
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Investment Strategies</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.7</span>
+                                <span class="meta-badge">👥 890 students</span>
+                                <span class="meta-badge">⏱️ 30 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Learn proven investment strategies to build wealth. Master asset allocation, portfolio
+                                diversification, and risk management.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nanotechnology -->
+                    <div class="course-card" onclick="window.location.href='courses/nanotechnology.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            ⚛️
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Nanotechnology</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.6</span>
+                                <span class="meta-badge">👥 320 students</span>
+                                <span class="meta-badge">⏱️ 36 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Explore nanotechnology and nanomaterials. Learn applications in medicine, electronics,
+                                energy, and environmental science.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Psychology -->
+                    <div class="course-card" onclick="window.location.href='courses/psychology.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            🧠
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Psychology</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.8</span>
+                                <span class="meta-badge">👥 780 students</span>
+                                <span class="meta-badge">⏱️ 34 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Understand human behavior and mental processes. Learn clinical psychology, counseling,
+                                and organizational behavior.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Non-Technical Courses -->
+            <div class="category-section" data-category="non-technical">
+                <div class="category-header">
+                    <div class="category-icon">⚙️</div>
+                    <h2>Non-Technical Courses</h2>
+                    <span class="category-count">6 Courses</span>
+                </div>
+                <div class="courses-grid">
+                    <!-- AutoCAD -->
+                    <div class="course-card" onclick="window.location.href='courses/autocad.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            📐
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">AutoCAD</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.7</span>
+                                <span class="meta-badge">👥 950 students</span>
+                                <span class="meta-badge">⏱️ 32 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Master AutoCAD for professional drafting. Learn 2D drafting, 3D modeling, and create
+                                architectural and mechanical designs.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Electric Vehicle Design -->
+                    <div class="course-card" onclick="window.location.href='courses/electric-vehicle-design.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            🚗
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Electric Vehicle Design</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.8</span>
+                                <span class="meta-badge">👥 680 students</span>
+                                <span class="meta-badge">⏱️ 45 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Learn EV design from fundamentals to advanced. Master battery technology, motor design,
+                                and complete vehicle integration.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Systems -->
+                    <div class="course-card" onclick="window.location.href='courses/embedded-systems.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            🔌
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Embedded Systems</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.7</span>
+                                <span class="meta-badge">👥 820 students</span>
+                                <span class="meta-badge">⏱️ 48 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Master embedded systems design. Learn microcontrollers, RTOS, IoT integration, and build
+                                real-world projects.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VLSI -->
+                    <div class="course-card" onclick="window.location.href='courses/vlsi.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            💾
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">VLSI</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.6</span>
+                                <span class="meta-badge">👥 540 students</span>
+                                <span class="meta-badge">⏱️ 50 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Learn VLSI design from fundamentals to advanced. Master Verilog, VHDL, synthesis, and
+                                complete chip design flow.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Robotics & Automation -->
+                    <div class="course-card" onclick="window.location.href='courses/robotics-automation.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            🤖
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">Robotics & Automation</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.9</span>
+                                <span class="meta-badge">👥 920 students</span>
+                                <span class="meta-badge">⏱️ 46 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Build intelligent robots and automation systems. Learn ROS, AI integration, and work on
+                                real robot projects.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UI/UX Design -->
+                    <div class="course-card" onclick="window.location.href='courses/ui-ux-design.html'">
+                        <div class="course-card-header"
+                            style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            🎨
+                        </div>
+                        <div class="course-card-body">
+                            <h3 class="course-title">UI/UX Design</h3>
+                            <div class="course-meta">
+                                <span class="meta-badge">⭐ 4.8</span>
+                                <span class="meta-badge">👥 1,450 students</span>
+                                <span class="meta-badge">⏱️ 38 hrs</span>
+                            </div>
+                            <p class="course-description">
+                                Become a UI/UX designer. Learn Figma, Adobe XD, user research, and build a professional
+                                portfolio with real projects.
+                            </p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="current-price">₹4,999</span>
+                                    <span class="original-price">₹8,999</span>
+                                </div>
+                                <button class="view-course-btn">View Course</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Skillumni</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">India's most trusted online training &
+                        bootcamp platform helping students, graduates, and professionals master in-demand skills.</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Where Education Meets Employability</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="all-courses.html">All Courses</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="refund-policy.html">Refund Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@skillumni.com">support@skillumni.com</a></li>
+                        <li><a href="tel:+916361164382">+91 63611 64382</a></li>
+                        <li style="color: var(--text-secondary); line-height: 1.6;">552, 2nd Floor 16th Main, 15th Cross
+                            Rd, 4th Sector, HSR Layout, Bengaluru, Karnataka 560102</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="margin-bottom: 0.5rem;">Company Name: UYPS Skillspace Edutech Private Limited | Business Name:
+                    Skillumni</p>
+                <p style="margin-bottom: 1rem;">GSTIN/UIN: 29AADCU7773Q1Z8</p>
+                <p>© 2025 Skillumni. UYPS SKILLSPACE EDUTECH PRIVATE LIMITED All Rights Reserved.</p>
+
+                <div class="footer-legal">
+                    <a href="disclaimer.html">Disclaimer</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="refund-policy.html">Cancellation & Refund</a>
+                    <a href="terms-of-service.html">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Filter functionality
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const categorySections = document.querySelectorAll('.category-section');
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                filterTabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+
+                const category = tab.dataset.category;
+
+                // Show/hide sections based on filter
+                categorySections.forEach(section => {
+                    if (category === 'all') {
+                        section.style.display = 'block';
+                    } else {
+                        if (section.dataset.category === category) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    }
+                });
+
+                // Smooth scroll to top of courses
+                window.scrollTo({
+                    top: document.querySelector('.filter-tabs').offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skillumni Admin Dashboard - View and manage student registrations">
+    <title>Admin Dashboard - Skillumni</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            /* Use global body background instead of overriding it */
+            background: transparent;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg) var(--spacing-3xl);
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: var(--spacing-3xl);
+            padding: var(--spacing-2xl);
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gradient);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glow-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-card .label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .refresh-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-weight: 600;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+        }
+
+        .export-btn,
+        .upload-btn {
+            padding: 0.6rem 1.2rem;
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1) 0%, rgba(112, 0, 255, 0.1) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .export-btn:hover,
+        .upload-btn:hover {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.2) 0%, rgba(112, 0, 255, 0.2) 100%);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--glow-primary);
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+        }
+
+        .upload-btn:hover {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(16, 185, 129, 0.2) 100%);
+            border-color: #22c55e;
+        }
+
+
+        .registrations-table {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--secondary-bg);
+        }
+
+        thead th {
+            padding: var(--spacing-md);
+            text-align: left;
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+        }
+
+        tbody tr:hover {
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        tbody td {
+            padding: var(--spacing-md);
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .badge-undergraduate {
+            background: rgba(14, 165, 233, 0.2);
+            color: var(--accent-primary);
+        }
+
+        .badge-postgraduate {
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--accent-secondary);
+        }
+
+        .badge-diploma {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .badge-other {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+        }
+
+        .action-btn:hover {
+            background: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+        }
+
+        .action-btn.delete {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .action-btn.delete:hover {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .loading {
+            text-align: center;
+            padding: var(--spacing-3xl);
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-3xl);
+            color: var(--text-secondary);
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+            opacity: 0.5;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-xl);
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1) 0%, rgba(112, 0, 255, 0.1) 100%);
+            border-bottom: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+
+        .modal-header h2 {
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .modal-header h2::before {
+            content: '👤';
+            font-size: 1.5rem;
+            -webkit-text-fill-color: initial;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        #modalBody {
+            padding: var(--spacing-xl);
+        }
+
+        .detail-grid {
+            display: grid;
+            gap: var(--spacing-xl);
+        }
+
+        .detail-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gradient);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding-left: var(--spacing-md);
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .detail-item {
+            padding: var(--spacing-md);
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition-normal);
+        }
+
+        .detail-item:hover {
+            background: rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 242, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .detail-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .badge-undergraduate {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-postgraduate {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .badge-diploma {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-other {
+            background: rgba(251, 146, 60, 0.2);
+            color: #fb923c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+            }
+
+            .table-wrapper {
+                font-size: 0.85rem;
+            }
+
+            thead th,
+            tbody td {
+                padding: var(--spacing-sm);
+            }
+
+            .modal-content {
+                max-width: 100%;
+                margin: var(--spacing-sm);
+            }
+
+            .modal-header h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">Skillumni</a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#courses" class="nav-link">Courses</a></li>
+                <li><a href="index.html#mentors" class="nav-link">Mentors</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><span id="adminUsername"
+                        style="color: var(--accent-primary); font-weight: 600; margin-right: 10px;"></span></li>
+                <li><button onclick="logout()" class="btn btn-primary"
+                        style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">🚪 Logout</button></li>
+            </ul>
+
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- DASHBOARD PAGE -->
+    <section class="dashboard-page">
+        <div class="dashboard-container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <h1>📊 Admin Dashboard</h1>
+                <p style="color: var(--text-secondary); font-size: 1.1rem;">Student Registration Management System</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="icon">👥</div>
+                    <div class="value" id="totalRegistrations">0</div>
+                    <div class="label">Total Registrations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🎓</div>
+                    <div class="value" id="undergraduateCount">0</div>
+                    <div class="label">Undergraduate Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🧑‍🎓</div>
+                    <div class="value" id="postgraduateCount">0</div>
+                    <div class="label">Postgraduate Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">📚</div>
+                    <div class="value" id="topDomain">-</div>
+                    <div class="label">Most Popular Domain</div>
+                </div>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="controls-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search by name, email, college...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="undergraduate">Undergraduate</button>
+                    <button class="filter-btn" data-filter="postgraduate">Postgraduate</button>
+                    <button class="filter-btn" data-filter="diploma">Diploma</button>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn export-btn" onclick="exportToExcel()">📥 Export Excel</button>
+                    <label for="excelUpload" class="action-btn upload-btn">📤 Upload Excel</label>
+                    <input type="file" id="excelUpload" accept=".xlsx,.xls" style="display: none;"
+                        onchange="handleExcelUpload(event)">
+                    <button class="refresh-btn" onclick="loadRegistrations()">🔄 Refresh</button>
+                </div>
+            </div>
+
+            <!-- Registrations Table -->
+            <div class="registrations-table">
+                <div class="table-wrapper">
+                    <table id="registrationsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>College</th>
+                                <th>Qualification</th>
+                                <th>Branch</th>
+                                <th>Domains</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="10" class="loading">
+                                    <div class="loading-spinner"></div>
+                                    <p>Loading registrations...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registration Details</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- SheetJS library for Excel export/import -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script>
+        // ===== AUTHENTICATION CHECK =====
+        // Check if user is authenticated before allowing access to dashboard
+        function checkAuthentication() {
+            const sessionData = localStorage.getItem('adminSession') || sessionStorage.getItem('adminSession');
+
+            if (!sessionData) {
+                // No session found, redirect to login
+                alert('⚠️ Please login to access the dashboard');
+                window.location.href = 'login.html';
+                return false;
+            }
+
+            try {
+                const session = JSON.parse(sessionData);
+
+                // Display username in header
+                const usernameElement = document.getElementById('adminUsername');
+                if (usernameElement && session.username) {
+                    usernameElement.textContent = `👤 ${session.username}`;
+                }
+
+                return true;
+            } catch (error) {
+                console.error('Error parsing session data:', error);
+                alert('⚠️ Invalid session. Please login again.');
+                window.location.href = 'login.html';
+                return false;
+            }
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Clear session data
+                localStorage.removeItem('adminSession');
+                sessionStorage.removeItem('adminSession');
+
+                alert('✅ Logged out successfully!');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Run authentication check immediately
+        if (!checkAuthentication()) {
+            // If authentication fails, stop script execution
+            throw new Error('Authentication required');
+        }
+
+        // ===== DASHBOARD FUNCTIONALITY =====
+        let allRegistrations = [];
+        let currentFilter = 'all';
+
+        // Load registrations on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadRegistrations();
+            setupEventListeners();
+        });
+
+        function loadRegistrations() {
+            try {
+                // Load from localStorage
+                const stored = localStorage.getItem('skillumniRegistrations');
+
+                if (stored) {
+                    allRegistrations = JSON.parse(stored);
+                } else {
+                    allRegistrations = [];
+                }
+
+                displayRegistrations(allRegistrations);
+                loadStatistics();
+            } catch (error) {
+                console.error('Error loading registrations:', error);
+                allRegistrations = [];
+                displayRegistrations([]);
+            }
+        }
+
+        function loadStatistics() {
+            try {
+                const registrations = allRegistrations;
+
+                // Update total
+                document.getElementById('totalRegistrations').textContent = registrations.length;
+
+                // Count by qualification
+                const undergradCount = registrations.filter(r => r.qualification === 'undergraduate').length;
+                const postgradCount = registrations.filter(r => r.qualification === 'postgraduate').length;
+
+                document.getElementById('undergraduateCount').textContent = undergradCount;
+                document.getElementById('postgraduateCount').textContent = postgradCount;
+
+                // Find most popular domain
+                const domainCounts = {};
+                registrations.forEach(reg => {
+                    if (reg.domain && Array.isArray(reg.domain)) {
+                        reg.domain.forEach(d => {
+                            domainCounts[d] = (domainCounts[d] || 0) + 1;
+                        });
+                    }
+                });
+
+                if (Object.keys(domainCounts).length > 0) {
+                    const topDomain = Object.keys(domainCounts).reduce((a, b) =>
+                        domainCounts[a] > domainCounts[b] ? a : b
+                    );
+                    document.getElementById('topDomain').textContent = formatDomainName(topDomain);
+                } else {
+                    document.getElementById('topDomain').textContent = '-';
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+
+        function displayRegistrations(registrations) {
+            const tbody = document.getElementById('tableBody');
+
+            if (registrations.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="empty-state">
+                            <div class="icon">📭</div>
+                            <h3>No Registrations Found</h3>
+                            <p>No student registrations match your criteria.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = registrations.map(reg => `
+                <tr>
+                    <td><strong>#${reg.id}</strong></td>
+                    <td>${reg.fullName || 'N/A'}</td>
+                    <td>${reg.collegeName || 'N/A'}</td>
+                    <td><span class="badge badge-${reg.qualification}">${formatQualification(reg.qualification)}</span></td>
+                    <td>${reg.branch || 'N/A'}</td>
+                    <td>${formatDomains(reg.domain)}</td>
+                    <td>${reg.personalEmail || 'N/A'}</td>
+                    <td>${reg.contactNumber || 'N/A'}</td>
+                    <td>${formatDate(reg.registrationDate)}</td>
+                    <td>
+                        <button class="action-btn" onclick="viewDetails(${reg.id})">View</button>
+                        <button class="action-btn delete" onclick="deleteRegistration(${reg.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function setupEventListeners() {
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filtered = allRegistrations.filter(reg => {
+                    // Convert domains array to string for searching
+                    const domainsStr = Array.isArray(reg.domain)
+                        ? reg.domain.join(' ').toLowerCase()
+                        : (reg.domain || '').toLowerCase();
+
+                    // Convert registration date to readable format for searching
+                    const dateStr = reg.registrationDate
+                        ? formatDate(reg.registrationDate).toLowerCase()
+                        : '';
+
+                    return (
+                        (reg.id && reg.id.toString().includes(searchTerm)) ||
+                        (reg.fullName && reg.fullName.toLowerCase().includes(searchTerm)) ||
+                        (reg.collegeName && reg.collegeName.toLowerCase().includes(searchTerm)) ||
+                        (reg.qualification && reg.qualification.toLowerCase().includes(searchTerm)) ||
+                        (reg.branch && reg.branch.toLowerCase().includes(searchTerm)) ||
+                        domainsStr.includes(searchTerm) ||
+                        (reg.personalEmail && reg.personalEmail.toLowerCase().includes(searchTerm)) ||
+                        (reg.collegeEmail && reg.collegeEmail.toLowerCase().includes(searchTerm)) ||
+                        (reg.contactNumber && reg.contactNumber.includes(searchTerm)) ||
+                        (reg.whatsappNumber && reg.whatsappNumber.includes(searchTerm)) ||
+                        dateStr.includes(searchTerm)
+                    );
+                });
+                displayRegistrations(applyFilter(filtered));
+            });
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentFilter = e.target.dataset.filter;
+                    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                    let filtered = allRegistrations;
+                    if (searchTerm) {
+                        filtered = filtered.filter(reg => {
+                            const domainsStr = Array.isArray(reg.domain)
+                                ? reg.domain.join(' ').toLowerCase()
+                                : (reg.domain || '').toLowerCase();
+
+                            const dateStr = reg.registrationDate
+                                ? formatDate(reg.registrationDate).toLowerCase()
+                                : '';
+
+                            return (
+                                (reg.id && reg.id.toString().includes(searchTerm)) ||
+                                (reg.fullName && reg.fullName.toLowerCase().includes(searchTerm)) ||
+                                (reg.collegeName && reg.collegeName.toLowerCase().includes(searchTerm)) ||
+                                (reg.qualification && reg.qualification.toLowerCase().includes(searchTerm)) ||
+                                (reg.branch && reg.branch.toLowerCase().includes(searchTerm)) ||
+                                domainsStr.includes(searchTerm) ||
+                                (reg.personalEmail && reg.personalEmail.toLowerCase().includes(searchTerm)) ||
+                                (reg.collegeEmail && reg.collegeEmail.toLowerCase().includes(searchTerm)) ||
+                                (reg.contactNumber && reg.contactNumber.includes(searchTerm)) ||
+                                (reg.whatsappNumber && reg.whatsappNumber.includes(searchTerm)) ||
+                                dateStr.includes(searchTerm)
+                            );
+                        });
+                    }
+                    displayRegistrations(applyFilter(filtered));
+                });
+            });
+        }
+
+        function applyFilter(registrations) {
+            if (currentFilter === 'all') return registrations;
+            return registrations.filter(reg => reg.qualification === currentFilter);
+        }
+
+        async function viewDetails(id) {
+            try {
+                // Find registration in local data
+                const reg = allRegistrations.find(r => r.id === id);
+
+                if (reg) {
+                    const modalBody = document.getElementById('modalBody');
+                    modalBody.innerHTML = `
+                        <div class="detail-grid">
+                            <!-- Registration Info Section -->
+                            <div class="detail-section">
+                                <div class="section-title">📋 Registration Information</div>
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <div class="detail-label">Registration ID</div>
+                                        <div class="detail-value">#${reg.id}</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">Registration Date</div>
+                                        <div class="detail-value">${formatDate(reg.registrationDate)}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Personal Information Section -->
+                            <div class="detail-section">
+                                <div class="section-title">👤 Personal Information</div>
+                                <div class="detail-row">
+                                    <div class="detail-item full-width">
+                                        <div class="detail-label">Full Name</div>
+                                        <div class="detail-value">${reg.fullName}</div>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <div class="detail-label">College Email</div>
+                                        <div class="detail-value">${reg.collegeEmail}</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">Personal Email</div>
+                                        <div class="detail-value">${reg.personalEmail}</div>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <div class="detail-label">Contact Number</div>
+                                        <div class="detail-value">${reg.contactNumber}</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">WhatsApp Number</div>
+                                        <div class="detail-value">${reg.whatsappNumber}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Educational Details Section -->
+                            <div class="detail-section">
+                                <div class="section-title">🎓 Educational Details</div>
+                                <div class="detail-row">
+                                    <div class="detail-item full-width">
+                                        <div class="detail-label">College Name</div>
+                                        <div class="detail-value">${reg.collegeName}</div>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <div class="detail-label">Qualification</div>
+                                        <div class="detail-value"><span class="badge badge-${reg.qualification}">${formatQualification(reg.qualification)}</span></div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">Academic Status</div>
+                                        <div class="detail-value">${formatAcademicStatus(reg.academicStatus)}</div>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item full-width">
+                                        <div class="detail-label">Branch / Specialization</div>
+                                        <div class="detail-value">${reg.branch}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Course Preferences Section -->
+                            <div class="detail-section">
+                                <div class="section-title">🚀 Course Preferences</div>
+                                <div class="detail-row">
+                                    <div class="detail-item full-width">
+                                        <div class="detail-label">Domains of Interest</div>
+                                        <div class="detail-value">${formatDomainsDetail(reg.domain)}</div>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <div class="detail-label">Preferred Start Month</div>
+                                        <div class="detail-value">${capitalizeFirst(reg.startMonth)}</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">Preferred Language</div>
+                                        <div class="detail-value">${capitalizeFirst(reg.language)}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Career Goals Section -->
+                            ${reg.careerGoal ? `
+                            <div class="detail-section">
+                                <div class="section-title">✨ Career Motivation</div>
+                                <div class="detail-row">
+                                    <div class="detail-item full-width">
+                                        <div class="detail-label">Career Goal</div>
+                                        <div class="detail-value">${reg.careerGoal}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            ` : ''}
+
+                            <!-- Additional Information Section -->
+                            ${reg.classRep || reg.referral ? `
+                            <div class="detail-section">
+                                <div class="section-title">🤝 Additional Information</div>
+                                <div class="detail-row">
+                                    ${reg.classRep ? `
+                                    <div class="detail-item">
+                                        <div class="detail-label">Class Representative</div>
+                                        <div class="detail-value">${reg.classRep}</div>
+                                    </div>
+                                    ` : ''}
+                                    ${reg.referral ? `
+                                    <div class="detail-item">
+                                        <div class="detail-label">Referral</div>
+                                        <div class="detail-value">${reg.referral}</div>
+                                    </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    document.getElementById('detailModal').classList.add('active');
+                } else {
+                    alert('Registration not found');
+                }
+            } catch (error) {
+                console.error('Error loading details:', error);
+                alert('Error loading registration details');
+            }
+        }
+
+        function formatDomainsDetail(domains) {
+            let list = [];
+            if (Array.isArray(domains)) list = domains;
+            else if (typeof domains === 'string') list = domains.split(',');
+
+            return list.map(d => formatDomainName(d.trim())).join(', ');
+        }
+
+        function deleteRegistration(id) {
+            if (!confirm('Are you sure you want to delete this registration? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                // Get registrations from localStorage
+                let registrations = JSON.parse(localStorage.getItem('skillumniRegistrations')) || [];
+
+                // Filter out the registration to delete
+                registrations = registrations.filter(reg => reg.id !== id);
+
+                // Save back to localStorage
+                localStorage.setItem('skillumniRegistrations', JSON.stringify(registrations));
+
+                alert('✅ Registration deleted successfully');
+                loadRegistrations();
+            } catch (error) {
+                console.error('Error deleting registration:', error);
+                alert('❌ Error deleting registration');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function formatQualification(qual) {
+            const map = {
+                'undergraduate': 'Undergraduate',
+                'postgraduate': 'Postgraduate',
+                'diploma': 'Diploma',
+                'other': 'Other'
+            };
+            return map[qual] || qual;
+        }
+
+        function formatAcademicStatus(status) {
+            return status.split('-').map(word => capitalizeFirst(word)).join(' ');
+        }
+
+        function formatDomains(domains) {
+            let domainList = [];
+            if (Array.isArray(domains)) {
+                domainList = domains;
+            } else if (typeof domains === 'string') {
+                domainList = domains.split(', ');
+            } else {
+                return 'N/A';
+            }
+
+            if (domainList.length > 2) {
+                return `${domainList.slice(0, 2).map(d => formatDomainName(d)).join(', ')} +${domainList.length - 2} `;
+            }
+            return domainList.map(d => formatDomainName(d)).join(', ');
+        }
+
+        function formatDomainName(domain) {
+            const names = {
+                'full-stack-ai': 'Full Stack + AI',
+                'data-science': 'Data Science',
+                'cloud-sap': 'Cloud + SAP',
+                'machine-learning': 'ML + AI',
+                'artificial-intelligence': 'AI + Gen AI'
+            };
+            return names[domain] || domain;
+        }
+
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function showError(message) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = `
+                    < tr >
+                    <td colspan="10" class="empty-state">
+                        <div class="icon">⚠️</div>
+                        <h3>Error</h3>
+                        <p>${message}</p>
+                    </td>
+                </tr >
+            `;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') {
+                closeModal();
+            }
+        });
+
+        // ===== EXCEL EXPORT FUNCTIONALITY =====
+        function exportToExcel() {
+            try {
+                if (allRegistrations.length === 0) {
+                    alert('⚠️ No data to export');
+                    return;
+                }
+
+                // Prepare data for export
+                const exportData = allRegistrations.map(reg => ({
+                    'ID': reg.id,
+                    'Registration Date': formatDate(reg.registrationDate),
+                    'Full Name': reg.fullName,
+                    'College Email': reg.collegeEmail,
+                    'Personal Email': reg.personalEmail,
+                    'Contact Number': reg.contactNumber,
+                    'WhatsApp Number': reg.whatsappNumber,
+                    'College Name': reg.collegeName,
+                    'Qualification': formatQualification(reg.qualification),
+                    'Branch': reg.branch,
+                    'Academic Status': formatAcademicStatus(reg.academicStatus),
+                    'Domains': Array.isArray(reg.domain) ? reg.domain.join(', ') : reg.domain,
+                    'Preferred Language': capitalizeFirst(reg.language),
+                    'Start Month': capitalizeFirst(reg.startMonth),
+                    'Class Representative': reg.classRep || '',
+                    'Referral': reg.referral || '',
+                    'Career Goal': reg.careerGoal || ''
+                }));
+
+                // Create workbook and worksheet
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.json_to_sheet(exportData);
+
+                // Set column widths
+                const colWidths = [
+                    { wch: 15 }, // ID
+                    { wch: 20 }, // Registration Date
+                    { wch: 25 }, // Full Name
+                    { wch: 30 }, // College Email
+                    { wch: 30 }, // Personal Email
+                    { wch: 15 }, // Contact Number
+                    { wch: 15 }, // WhatsApp Number
+                    { wch: 35 }, // College Name
+                    { wch: 15 }, // Qualification
+                    { wch: 30 }, // Branch
+                    { wch: 20 }, // Academic Status
+                    { wch: 40 }, // Domains
+                    { wch: 15 }, // Language
+                    { wch: 15 }, // Start Month
+                    { wch: 25 }, // Class Rep
+                    { wch: 25 }, // Referral
+                    { wch: 50 }  // Career Goal
+                ];
+                ws['!cols'] = colWidths;
+
+                // Add worksheet to workbook
+                XLSX.utils.book_append_sheet(wb, ws, 'Registrations');
+
+                // Generate filename with current date
+                const date = new Date().toISOString().split('T')[0];
+                const filename = `Skillumni_Registrations_${date}.xlsx`;
+
+                // Save file
+                XLSX.writeFile(wb, filename);
+
+                alert(`✅ Successfully exported ${allRegistrations.length} registrations to ${filename}`);
+            } catch (error) {
+                console.error('Export error:', error);
+                alert('❌ Error exporting data. Please try again.');
+            }
+        }
+
+        // ===== EXCEL UPLOAD FUNCTIONALITY =====
+        function handleExcelUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+
+                    // Get first worksheet
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+
+                    if (jsonData.length === 0) {
+                        alert('⚠️ The Excel file is empty');
+                        return;
+                    }
+
+                    // Confirm before importing
+                    const confirmImport = confirm(
+                        `📤 Found ${jsonData.length} records in the Excel file.\n\n` +
+                        `This will ADD these records to your existing data.\n\n` +
+                        `Do you want to proceed?`
+                    );
+
+                    if (!confirmImport) {
+                        event.target.value = ''; // Reset file input
+                        return;
+                    }
+
+                    // Convert Excel data to registration format
+                    const newRegistrations = jsonData.map(row => {
+                        // Parse domains back to array
+                        let domains = [];
+                        if (row['Domains']) {
+                            domains = row['Domains'].split(',').map(d => d.trim().toLowerCase().replace(/\s+/g, '-'));
+                        }
+
+                        return {
+                            id: row['ID'] || Date.now() + Math.random(),
+                            registrationDate: row['Registration Date'] || new Date().toISOString(),
+                            fullName: row['Full Name'] || '',
+                            collegeEmail: row['College Email'] || '',
+                            personalEmail: row['Personal Email'] || '',
+                            contactNumber: row['Contact Number'] || '',
+                            whatsappNumber: row['WhatsApp Number'] || '',
+                            collegeName: row['College Name'] || '',
+                            qualification: (row['Qualification'] || '').toLowerCase(),
+                            branch: row['Branch'] || '',
+                            academicStatus: (row['Academic Status'] || '').toLowerCase().replace(/\s+/g, '-'),
+                            domain: domains,
+                            language: (row['Preferred Language'] || 'english').toLowerCase(),
+                            startMonth: (row['Start Month'] || 'january').toLowerCase(),
+                            classRep: row['Class Representative'] || '',
+                            referral: row['Referral'] || '',
+                            careerGoal: row['Career Goal'] || ''
+                        };
+                    });
+
+                    // Add to existing registrations
+                    allRegistrations = [...newRegistrations, ...allRegistrations];
+
+                    // Save to localStorage
+                    localStorage.setItem('skillumniRegistrations', JSON.stringify(allRegistrations));
+
+                    // Reload display
+                    loadRegistrations();
+
+                    alert(`✅ Successfully imported ${newRegistrations.length} registrations!`);
+
+                    // Reset file input
+                    event.target.value = '';
+                } catch (error) {
+                    console.error('Import error:', error);
+                    alert('❌ Error importing Excel file. Please check the file format and try again.');
+                    event.target.value = '';
+                }
+            };
+
+            reader.readAsArrayBuffer(file);
+        }
+    </script>
+</body>
+
+</html>

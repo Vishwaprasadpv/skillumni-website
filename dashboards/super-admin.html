@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - Skillumni</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="dashboard-common.css">
+    <link rel="stylesheet" href="super-admin.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <span class="logo-icon">🎓</span>
+                <h2 class="logo-text">Skillumni</h2>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar">SA</div>
+            <div class="user-info">
+                <h3 id="userName">Super Admin</h3>
+                <span class="user-role">Platform Owner</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span class="icon">🏠</span>
+                <span class="text">Global Overview</span>
+            </a>
+            <a href="#users" class="nav-item" data-section="users">
+                <span class="icon">👥</span>
+                <span class="text">User & Role Management</span>
+            </a>
+            <a href="#courses" class="nav-item" data-section="courses">
+                <span class="icon">📚</span>
+                <span class="text">Course Control</span>
+            </a>
+            <a href="#revenue" class="nav-item" data-section="revenue">
+                <span class="icon">💰</span>
+                <span class="text">Revenue & Finance</span>
+            </a>
+            <a href="#leads" class="nav-item" data-section="leads">
+                <span class="icon">🎯</span>
+                <span class="text">Lead & CRM Control</span>
+            </a>
+            <a href="#employees" class="nav-item" data-section="employees">
+                <span class="icon">👔</span>
+                <span class="text">Employee Performance</span>
+            </a>
+            <a href="#settings" class="nav-item" data-section="settings">
+                <span class="icon">⚙️</span>
+                <span class="text">Platform Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">
+                <span class="icon">🚪</span>
+                <span class="text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title" id="pageTitle">Global Overview</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search..." class="search-input">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="notification-btn">
+                    <span class="icon">🔔</span>
+                    <span class="badge">12</span>
+                </button>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=Super+Admin&background=0ea5e9&color=fff" alt="User"
+                        class="user-avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section class="content-section active" id="overview-section">
+            <div class="section-header">
+                <h2>Global Overview</h2>
+                <div class="header-actions">
+                    <select class="time-filter">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 3 Months</option>
+                        <option>Last Year</option>
+                    </select>
+                    <button class="btn-primary">
+                        <span>📊</span> Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card primary">
+                    <div class="metric-icon">👥</div>
+                    <div class="metric-content">
+                        <h3>Total Users</h3>
+                        <div class="metric-value">12,847</div>
+                        <div class="metric-change positive">
+                            <span>↑ 12.5%</span>
+                            <span class="change-label">vs last month</span>
+                        </div>
+                    </div>
+                    <div class="metric-breakdown">
+                        <span>Students: 8,234</span>
+                        <span>Employees: 45</span>
+                        <span>Trainers: 68</span>
+                    </div>
+                </div>
+
+                <div class="metric-card success">
+                    <div class="metric-icon">💰</div>
+                    <div class="metric-content">
+                        <h3>Monthly Revenue</h3>
+                        <div class="metric-value">₹45.2L</div>
+                        <div class="metric-change positive">
+                            <span>↑ 18.3%</span>
+                            <span class="change-label">vs last month</span>
+                        </div>
+                    </div>
+                    <div class="metric-breakdown">
+                        <span>Pending: ₹8.5L</span>
+                        <span>Collected: ₹36.7L</span>
+                    </div>
+                </div>
+
+                <div class="metric-card warning">
+                    <div class="metric-icon">🎯</div>
+                    <div class="metric-content">
+                        <h3>Total Leads</h3>
+                        <div class="metric-value">3,456</div>
+                        <div class="metric-change positive">
+                            <span>↑ 8.7%</span>
+                            <span class="change-label">vs last month</span>
+                        </div>
+                    </div>
+                    <div class="metric-breakdown">
+                        <span>Converted: 1,234</span>
+                        <span>Conversion: 35.7%</span>
+                    </div>
+                </div>
+
+                <div class="metric-card info">
+                    <div class="metric-icon">📚</div>
+                    <div class="metric-content">
+                        <h3>Active Courses</h3>
+                        <div class="metric-value">24</div>
+                        <div class="metric-change neutral">
+                            <span>→ 0%</span>
+                            <span class="change-label">no change</span>
+                        </div>
+                    </div>
+                    <div class="metric-breakdown">
+                        <span>Categories: 4</span>
+                        <span>Enrollments: 8,234</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card large">
+                    <div class="card-header">
+                        <h3>Revenue Trend</h3>
+                        <div class="card-actions">
+                            <button class="btn-icon">📥</button>
+                            <button class="btn-icon">⋯</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3>Lead Sources</h3>
+                        <div class="card-actions">
+                            <button class="btn-icon">⋯</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="leadSourceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Health -->
+            <div class="system-health-card">
+                <div class="card-header">
+                    <h3>System Health & Uptime</h3>
+                    <span class="status-badge online">● Online</span>
+                </div>
+                <div class="health-metrics">
+                    <div class="health-item">
+                        <div class="health-label">Server Uptime</div>
+                        <div class="health-value">99.98%</div>
+                        <div class="health-bar">
+                            <div class="health-fill" style="width: 99.98%"></div>
+                        </div>
+                    </div>
+                    <div class="health-item">
+                        <div class="health-label">Database Performance</div>
+                        <div class="health-value">Excellent</div>
+                        <div class="health-bar">
+                            <div class="health-fill success" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="health-item">
+                        <div class="health-label">API Response Time</div>
+                        <div class="health-value">124ms</div>
+                        <div class="health-bar">
+                            <div class="health-fill success" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="health-item">
+                        <div class="health-label">Storage Usage</div>
+                        <div class="health-value">67%</div>
+                        <div class="health-bar">
+                            <div class="health-fill warning" style="width: 67%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-card">
+                <div class="card-header">
+                    <h3>Recent Activity</h3>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
+                <div class="activity-list" id="activityList">
+                    <!-- Activity items will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- User & Role Management Section -->
+        <section class="content-section" id="users-section">
+            <div class="section-header">
+                <h2>User & Role Management</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary">
+                        <span>📥</span> Export Users
+                    </button>
+                    <button class="btn-primary" onclick="openCreateUserModal()">
+                        <span>➕</span> Create User
+                    </button>
+                </div>
+            </div>
+
+            <!-- User Stats -->
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-icon">👨‍💼</span>
+                    <div class="stat-info">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Admins</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">👔</span>
+                    <div class="stat-info">
+                        <div class="stat-value">45</div>
+                        <div class="stat-label">Employees</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">🎓</span>
+                    <div class="stat-info">
+                        <div class="stat-value">68</div>
+                        <div class="stat-label">Trainers</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">👥</span>
+                    <div class="stat-info">
+                        <div class="stat-value">8,234</div>
+                        <div class="stat-label">Students</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Table -->
+            <div class="data-table-card">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search users..." id="userSearch">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>All Roles</option>
+                            <option>Super Admin</option>
+                            <option>Admin</option>
+                            <option>Employee</option>
+                            <option>Trainer</option>
+                            <option>Student</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                            <option>Suspended</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAll"></th>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-pagination">
+                    <div class="pagination-info">Showing 1-10 of 125 users</div>
+                    <div class="pagination-controls">
+                        <button class="page-btn" disabled>Previous</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Control Section -->
+        <section class="content-section" id="courses-section">
+            <div class="section-header">
+                <h2>Course & Content Control</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary">
+                        <span>📊</span> Course Analytics
+                    </button>
+                    <button class="btn-primary" onclick="openCreateCourseModal()">
+                        <span>➕</span> Create Course
+                    </button>
+                </div>
+            </div>
+
+            <!-- Course Stats -->
+            <div class="course-stats-grid">
+                <div class="course-stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">📚</span>
+                        <span class="stat-trend up">↑ 5%</span>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Total Courses</div>
+                </div>
+                <div class="course-stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-trend up">↑ 12%</span>
+                    </div>
+                    <div class="stat-value">4,567</div>
+                    <div class="stat-label">Completions</div>
+                </div>
+                <div class="course-stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">⚠️</span>
+                        <span class="stat-trend down">↓ 3%</span>
+                    </div>
+                    <div class="stat-value">8.5%</div>
+                    <div class="stat-label">Dropout Rate</div>
+                </div>
+                <div class="course-stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-trend neutral">→</span>
+                    </div>
+                    <div class="stat-value">4.7</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Revenue & Finance Section -->
+        <section class="content-section" id="revenue-section">
+            <div class="section-header">
+                <h2>Revenue & Finance</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary">
+                        <span>📥</span> Export Report
+                    </button>
+                    <button class="btn-primary">
+                        <span>📊</span> Generate Invoice
+                    </button>
+                </div>
+            </div>
+
+            <!-- Revenue Cards -->
+            <div class="revenue-cards">
+                <div class="revenue-card total">
+                    <div class="revenue-header">
+                        <h3>Total Revenue</h3>
+                        <span class="revenue-icon">💰</span>
+                    </div>
+                    <div class="revenue-amount">₹45,23,450</div>
+                    <div class="revenue-change positive">
+                        <span>↑ 18.3%</span> from last month
+                    </div>
+                    <div class="revenue-chart-mini">
+                        <canvas id="totalRevenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="revenue-card pending">
+                    <div class="revenue-header">
+                        <h3>Pending Payments</h3>
+                        <span class="revenue-icon">⏳</span>
+                    </div>
+                    <div class="revenue-amount">₹8,54,200</div>
+                    <div class="revenue-change neutral">
+                        <span>→ 2.1%</span> from last month
+                    </div>
+                    <div class="revenue-actions">
+                        <button class="btn-sm">Send Reminders</button>
+                    </div>
+                </div>
+
+                <div class="revenue-card refunds">
+                    <div class="revenue-header">
+                        <h3>Refund Requests</h3>
+                        <span class="revenue-icon">↩️</span>
+                    </div>
+                    <div class="revenue-amount">₹1,23,450</div>
+                    <div class="revenue-change negative">
+                        <span>↑ 5.2%</span> from last month
+                    </div>
+                    <div class="revenue-actions">
+                        <button class="btn-sm">Review (12)</button>
+                    </div>
+                </div>
+
+                <div class="revenue-card payouts">
+                    <div class="revenue-header">
+                        <h3>Trainer Payouts</h3>
+                        <span class="revenue-icon">💸</span>
+                    </div>
+                    <div class="revenue-amount">₹12,45,600</div>
+                    <div class="revenue-change neutral">
+                        <span>→ 1.5%</span> from last month
+                    </div>
+                    <div class="revenue-actions">
+                        <button class="btn-sm">Process Payouts</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Table -->
+            <div class="data-table-card">
+                <div class="card-header">
+                    <h3>Recent Transactions</h3>
+                    <div class="header-filters">
+                        <select class="filter-select">
+                            <option>All Courses</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>Last 30 Days</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                            <!-- Transactions will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leads & CRM Section -->
+        <section class="content-section" id="leads-section">
+            <div class="section-header">
+                <h2>Lead & CRM Control</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary">
+                        <span>📊</span> Analytics
+                    </button>
+                    <button class="btn-primary">
+                        <span>➕</span> Add Lead
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lead Pipeline -->
+            <div class="pipeline-container">
+                <div class="pipeline-stage">
+                    <div class="stage-header">
+                        <h4>New Leads</h4>
+                        <span class="stage-count">234</span>
+                    </div>
+                    <div class="stage-cards" id="newLeads">
+                        <!-- Lead cards will be populated by JS -->
+                    </div>
+                </div>
+
+                <div class="pipeline-stage">
+                    <div class="stage-header">
+                        <h4>Contacted</h4>
+                        <span class="stage-count">156</span>
+                    </div>
+                    <div class="stage-cards" id="contactedLeads">
+                        <!-- Lead cards will be populated by JS -->
+                    </div>
+                </div>
+
+                <div class="pipeline-stage">
+                    <div class="stage-header">
+                        <h4>Interested</h4>
+                        <span class="stage-count">89</span>
+                    </div>
+                    <div class="stage-cards" id="interestedLeads">
+                        <!-- Lead cards will be populated by JS -->
+                    </div>
+                </div>
+
+                <div class="pipeline-stage success">
+                    <div class="stage-header">
+                        <h4>Converted</h4>
+                        <span class="stage-count">45</span>
+                    </div>
+                    <div class="stage-cards" id="convertedLeads">
+                        <!-- Lead cards will be populated by JS -->
+                    </div>
+                </div>
+
+                <div class="pipeline-stage danger">
+                    <div class="stage-header">
+                        <h4>Lost</h4>
+                        <span class="stage-count">23</span>
+                    </div>
+                    <div class="stage-cards" id="lostLeads">
+                        <!-- Lead cards will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lead Analytics -->
+            <div class="lead-analytics-grid">
+                <div class="analytics-card">
+                    <h4>Lead Sources</h4>
+                    <canvas id="leadSourcesChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h4>Conversion Rate by Team</h4>
+                    <canvas id="conversionRateChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Performance Section -->
+        <section class="content-section" id="employees-section">
+            <div class="section-header">
+                <h2>Employee Performance</h2>
+                <div class="header-actions">
+                    <select class="time-filter">
+                        <option>This Month</option>
+                        <option>Last Month</option>
+                        <option>This Quarter</option>
+                    </select>
+                    <button class="btn-primary">
+                        <span>📊</span> Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="leaderboard-card">
+                <div class="card-header">
+                    <h3>🏆 Top Performers</h3>
+                    <div class="leaderboard-tabs">
+                        <button class="tab-btn active">Conversions</button>
+                        <button class="tab-btn">Calls</button>
+                        <button class="tab-btn">Follow-ups</button>
+                    </div>
+                </div>
+                <div class="leaderboard-list" id="leaderboardList">
+                    <!-- Leaderboard items will be populated by JS -->
+                </div>
+            </div>
+
+            <!-- Employee Stats Grid -->
+            <div class="employee-stats-grid" id="employeeStatsGrid">
+                <!-- Employee cards will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Platform Settings Section -->
+        <section class="content-section" id="settings-section">
+            <div class="section-header">
+                <h2>Platform Settings</h2>
+                <div class="header-actions">
+                    <button class="btn-primary">
+                        <span>💾</span> Save Changes
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-grid">
+                <!-- General Settings -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>🌐 General Settings</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="setting-item">
+                            <label>Platform Name</label>
+                            <input type="text" value="Skillumni" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Support Email</label>
+                            <input type="email" value="support@skillumni.com" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Timezone</label>
+                            <select class="setting-input">
+                                <option>Asia/Kolkata (IST)</option>
+                                <option>UTC</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Settings -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>📧 Email Configuration</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="setting-item">
+                            <label>SMTP Host</label>
+                            <input type="text" value="smtp.gmail.com" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>SMTP Port</label>
+                            <input type="number" value="587" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                                Enable Email Notifications
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Settings -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>💬 WhatsApp Integration</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="setting-item">
+                            <label>API Key</label>
+                            <input type="password" value="••••••••••••" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                                Enable WhatsApp Notifications
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>🔒 Security & Backups</h3>
+                    </div>
+                    <div class="settings-body">
+                        <div class="setting-item">
+                            <label>Last Backup</label>
+                            <div class="backup-info">
+                                <span>2 hours ago</span>
+                                <button class="btn-sm">Backup Now</button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                                Two-Factor Authentication
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle-label">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                                Auto Backup (Daily)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Create User Modal -->
+    <div class="modal" id="createUserModal">
+        <div class="modal-overlay" onclick="closeCreateUserModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Create New User</h2>
+                <button class="modal-close" onclick="closeCreateUserModal()">✕</button>
+            </div>
+            <form id="createUserForm" onsubmit="handleCreateUser(event)">
+                <div class="modal-body">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userName">Full Name *</label>
+                                <input type="text" id="userName" name="userName" class="form-input" placeholder="Enter full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email Address *</label>
+                                <input type="email" id="userEmail" name="userEmail" class="form-input" placeholder="user@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userPhone">Phone Number *</label>
+                                <input type="tel" id="userPhone" name="userPhone" class="form-input" placeholder="+91 98765 43210" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userRole">Role *</label>
+                                <select id="userRole" name="userRole" class="form-input" required onchange="handleRoleChange(this.value)">
+                                    <option value="">Select Role</option>
+                                    <option value="super-admin">Super Admin</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="employee">Employee</option>
+                                    <option value="trainer">Trainer</option>
+                                    <option value="student">Student</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Credentials -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Account Credentials</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userUsername">Username *</label>
+                                <input type="text" id="userUsername" name="userUsername" class="form-input" placeholder="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userPassword">Password *</label>
+                                <input type="password" id="userPassword" name="userPassword" class="form-input" placeholder="••••••••" required>
+                                <small class="form-hint">Minimum 8 characters, include uppercase, lowercase, and number</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Role-Specific Fields -->
+                    <div class="form-section" id="roleSpecificFields" style="display: none;">
+                        <h3 class="form-section-title">Role-Specific Information</h3>
+                        
+                        <!-- Admin/Employee Fields -->
+                        <div id="adminEmployeeFields" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="userDepartment">Department</label>
+                                    <select id="userDepartment" name="userDepartment" class="form-input">
+                                        <option value="">Select Department</option>
+                                        <option value="sales">Sales</option>
+                                        <option value="operations">Operations</option>
+                                        <option value="support">Support</option>
+                                        <option value="marketing">Marketing</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="userManager">Reporting Manager</label>
+                                    <select id="userManager" name="userManager" class="form-input">
+                                        <option value="">Select Manager</option>
+                                        <option value="manager1">John Doe (Sales Head)</option>
+                                        <option value="manager2">Jane Smith (Operations Manager)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trainer Fields -->
+                        <div id="trainerFields" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="trainerExpertise">Expertise</label>
+                                    <input type="text" id="trainerExpertise" name="trainerExpertise" class="form-input" placeholder="e.g., AI, Data Science">
+                                </div>
+                                <div class="form-group">
+                                    <label for="trainerExperience">Years of Experience</label>
+                                    <input type="number" id="trainerExperience" name="trainerExperience" class="form-input" placeholder="5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student Fields -->
+                        <div id="studentFields" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="studentCourse">Enrolled Course</label>
+                                    <select id="studentCourse" name="studentCourse" class="form-input">
+                                        <option value="">Select Course</option>
+                                        <option value="ai">Artificial Intelligence</option>
+                                        <option value="fullstack">Full Stack Development</option>
+                                        <option value="datascience">Data Science</option>
+                                        <option value="digital">Digital Marketing</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentBatch">Batch</label>
+                                    <input type="text" id="studentBatch" name="studentBatch" class="form-input" placeholder="e.g., Jan 2025">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Permissions -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Permissions & Access</h3>
+                        <div class="permissions-grid">
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="dashboard" checked>
+                                <span class="permission-label">
+                                    <span class="permission-icon">📊</span>
+                                    <span class="permission-text">Dashboard Access</span>
+                                </span>
+                            </label>
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="reports">
+                                <span class="permission-label">
+                                    <span class="permission-icon">📈</span>
+                                    <span class="permission-text">View Reports</span>
+                                </span>
+                            </label>
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="users">
+                                <span class="permission-label">
+                                    <span class="permission-icon">👥</span>
+                                    <span class="permission-text">Manage Users</span>
+                                </span>
+                            </label>
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="courses">
+                                <span class="permission-label">
+                                    <span class="permission-icon">📚</span>
+                                    <span class="permission-text">Manage Courses</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Account Status</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userStatus">Status *</label>
+                                <select id="userStatus" name="userStatus" class="form-input" required>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="suspended">Suspended</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="toggle-label">
+                                    <input type="checkbox" name="sendWelcomeEmail" checked>
+                                    <span class="toggle-slider"></span>
+                                    Send Welcome Email
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeCreateUserModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">
+                        <span>➕</span> Create User
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modals will be added here -->
+    <div id="modalContainer"></div>
+
+    <script src="dashboard-common.js"></script>
+    <script src="super-admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Master the essentials of cybersecurity. Learn network security, ethical hacking, and threat response.">
+    <title>Cyber Security Course - Skillumni</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .course-page {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .breadcrumb {
+            padding: var(--spacing-md) 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--accent-primary);
+            transition: var(--transition-normal);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-secondary);
+        }
+
+        .course-header {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-xl);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-header h1 {
+            margin-bottom: var(--spacing-md);
+            font-size: 2.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: var(--spacing-xl);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--text-secondary);
+        }
+
+        .meta-item strong {
+            color: var(--text-primary);
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .course-content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .course-main {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+
+        .course-section {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-section:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .course-section h2 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .course-section h3 {
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.3rem;
+        }
+
+        .course-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .learning-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .learning-point {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--accent-primary);
+            transition: var(--transition-normal);
+        }
+
+        .learning-point:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .learning-point strong {
+            color: var(--accent-primary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .curriculum-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .curriculum-item {
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--accent-secondary);
+            color: var(--text-secondary);
+            transition: var(--transition-normal);
+        }
+
+        .curriculum-item:hover {
+            background: rgba(14, 165, 233, 0.1);
+            transform: translateX(5px);
+            color: var(--text-primary);
+        }
+
+        .requirements-list,
+        .materials-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .requirements-list li,
+        .materials-list li {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .requirements-list li::before {
+            content: '✓';
+            color: var(--accent-primary);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .materials-list li::before {
+            content: '📦';
+            flex-shrink: 0;
+        }
+
+        .course-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .pricing-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+            padding: 2px;
+            background: var(--accent-gradient);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .price-section {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .current-price {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            display: block;
+            margin-top: var(--spacing-xs);
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            margin-top: var(--spacing-sm);
+        }
+
+        .enroll-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--glow-primary);
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .enroll-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            z-index: -1;
+            transition: var(--transition-normal);
+        }
+
+        .enroll-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow-strong);
+        }
+
+        .benefits-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .benefits-list li {
+            padding: var(--spacing-sm);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            color: #22c55e;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .share-section {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--glass-border);
+        }
+
+        .share-section h3 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.1rem;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-size: 0.9rem;
+        }
+
+        .share-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .tags {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-lg);
+        }
+
+        .tag {
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid var(--accent-primary);
+            border-radius: var(--radius-lg);
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 968px) {
+            .course-content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="../index.html" class="logo">Skillumni</a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="dropdown">
+                    <a href="../index.html#courses" class="nav-link dropdown-toggle">Classes <span
+                            class="arrow">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <h4>Technical</h4>
+                            <a href="artificial-intelligence.html" class="dropdown-item">Artificial Intelligence</a>
+                            <a href="cloud-computing.html" class="dropdown-item">Cloud Computing</a>
+                            <a href="cybersecurity.html" class="dropdown-item">Cybersecurity</a>
+                            <a href="data-science.html" class="dropdown-item">Data Science</a>
+                            <a href="full-stack-web-development.html" class="dropdown-item">Full Stack Web
+                                Development</a>
+                            <a href="machine-learning.html" class="dropdown-item">Machine Learning</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Management</h4>
+                            <a href="business-analytics.html" class="dropdown-item">Business Analytics</a>
+                            <a href="finance-management.html" class="dropdown-item">Finance Management</a>
+                            <a href="human-resources-management.html" class="dropdown-item">Human Resources
+                                Management</a>
+                            <a href="stock-market.html" class="dropdown-item">Stock Market</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Life Sciences</h4>
+                            <a href="clinical-research.html" class="dropdown-item">Clinical Research</a>
+                            <a href="biotechnology.html" class="dropdown-item">Biotechnology</a>
+                            <a href="genetic-engineering.html" class="dropdown-item">Genetic Engineering</a>
+                            <a href="investment-strategies.html" class="dropdown-item">Investment Strategies</a>
+                            <a href="nanotechnology.html" class="dropdown-item">Nanotechnology</a>
+                            <a href="psychology.html" class="dropdown-item">Psychology</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Non-Technical</h4>
+                            <a href="autocad.html" class="dropdown-item">AutoCAD</a>
+                            <a href="electric-vehicle-design.html" class="dropdown-item">Electric Vehicle Design</a>
+                            <a href="embedded-systems.html" class="dropdown-item">Embedded Systems</a>
+                            <a href="vlsi.html" class="dropdown-item">VLSI</a>
+                            <a href="robotics-automation.html" class="dropdown-item">Robotics & Automation</a>
+                            <a href="ui-ux-design.html" class="dropdown-item">UI/UX Design</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="../index.html#mentors" class="nav-link">Mentors</a></li>
+                <li><a href="../contact.html" class="nav-link">Contact</a></li>
+                <li><a href="../index.html#about" class="nav-link">About Us</a></li>
+                <li><a href="../register.html" class="btn btn-primary">Apply Now</a></li>
+            </ul>
+
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- COURSE PAGE CONTENT -->
+    <section class="course-page">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <span>Cyber Security</span>
+            </div>
+
+            <!-- Course Header -->
+            <div class="course-header">
+                <h1>Cyber Security</h1>
+                <div class="course-meta">
+                    <div class="meta-item">
+                        <span>👥</span>
+                        <strong>1,351</strong> students
+                    </div>
+                    <div class="meta-item">
+                        <span class="rating">⭐ 4.8</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>⏱️</span>
+                        <strong>Course Duration:</strong> 35+ hrs
+                    </div>
+                    <div class="meta-item">
+                        <span>📊</span>
+                        <strong>Course Level:</strong> Beginner to Advance
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Content Grid -->
+            <div class="course-content-grid">
+                <!-- Main Content -->
+                <div class="course-main">
+                    <!-- What I Will Learn -->
+                    <div class="course-section">
+                        <h2>🎯 What I will learn?</h2>
+                        <div class="learning-points">
+                            <div class="learning-point">
+                                <div>
+                                    <strong>Cybersecurity Basics</strong> – Key concepts like confidentiality,
+                                    integrity, and common threats.
+                                </div>
+                            </div>
+                            <div class="learning-point">
+                                <div>
+                                    <strong>Network Security</strong> – Firewalls, IDS, encryption, and network
+                                    protection.
+                                </div>
+                            </div>
+                            <div class="learning-point">
+                                <div>
+                                    <strong>Security Tools</strong> – Hands-on with antivirus, penetration testing, and
+                                    malware analysis.
+                                </div>
+                            </div>
+                            <div class="learning-point">
+                                <div>
+                                    <strong>Advanced Practices</strong> – Ethical hacking, threat hunting, and incident
+                                    response.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About Course -->
+                    <div class="course-section">
+                        <h2>📖 About Course</h2>
+                        <h3>Cybersecurity Course: From Basics to Advanced</h3>
+                        <p>
+                            Master the essentials of cybersecurity with our comprehensive course designed for all skill
+                            levels. Learn foundational concepts such as confidentiality and integrity, and gain
+                            practical knowledge in network security, firewalls, and encryption.
+                        </p>
+                        <p>
+                            Dive deeper into hands-on security tools, penetration testing, and malware analysis. Explore
+                            advanced topics like ethical hacking, threat hunting, and incident response to protect
+                            against sophisticated cyber threats.
+                        </p>
+                        <p>
+                            Whether you’re an IT professional or a beginner, this course will equip you with the skills
+                            to safeguard digital environments effectively.
+                        </p>
+                    </div>
+
+                    <!-- Course Curriculum -->
+                    <div class="course-section">
+                        <h2>📚 Course Curriculum</h2>
+                        <div class="curriculum-list">
+                            <div class="curriculum-item">1. Introduction to Cybersecurity: Definition, Importance and
+                                real-world impact</div>
+                            <div class="curriculum-item">2. CIA Triad (Confidentiality, Integrity, Availability)</div>
+                            <div class="curriculum-item">3. Common cyber threats (Malware, Phishing, DDoS, etc)</div>
+                            <div class="curriculum-item">4. Basic cybersecurity terminology</div>
+                            <div class="curriculum-item">5. Hands on lab: Identifying phishing emails</div>
+                            <div class="curriculum-item">6. Networking Fundamentals for Cybersecurity</div>
+                            <div class="curriculum-item">7. Operating Systems & Security Basics</div>
+                            <div class="curriculum-item">8. Cybersecurity Tools & Ethical Hacking basics</div>
+                            <div class="curriculum-item">9. Web Security & Secure Coding Principles</div>
+                            <div class="curriculum-item">10. Cybersecurity Best Practices & Incident Response</div>
+                            <div class="curriculum-item">11. System Hacking</div>
+                        </div>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="course-section">
+                        <h2>✅ Requirements</h2>
+                        <ul class="requirements-list">
+                            <li>No Prior Cybersecurity Knowledge Required</li>
+                            <li>Basic Computer Skills</li>
+                            <li>Computer with Internet Connection</li>
+                            <li>Determination to improve your skills and learn easy-to-follow design practices</li>
+                        </ul>
+                    </div>
+
+                    <!-- Material Includes -->
+                    <div class="course-section">
+                        <h2>📦 Material Includes</h2>
+                        <ul class="materials-list">
+                            <li>35+ Hours of Step by Step Video Lectures by a MNC Certified Trainer</li>
+                            <li>Life Time LMS Access</li>
+                            <li>Section Quizzes to Test Your Knowledge on the Lecture Topics</li>
+                            <li>Industry Based Hands on Projects</li>
+                        </ul>
+
+                        <div class="tags">
+                            <span class="tag">Cyber Security</span>
+                            <span class="tag">Network Security</span>
+                            <span class="tag">Ethical Hacking</span>
+                            <span class="tag">Penetration Testing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="course-sidebar">
+                    <!-- Pricing Card -->
+                    <div class="pricing-card">
+                        <div class="price-section">
+                            <span class="current-price">₹7,999</span>
+                            <span class="original-price">₹14,999</span>
+                            <span class="discount-badge">50% OFF</span>
+                        </div>
+
+                        <button class="enroll-btn" onclick="window.location.href='../register.html'">
+                            🚀 Enroll Now
+                        </button>
+
+                        <h3 style="color: var(--text-primary); margin-bottom: var(--spacing-md); font-size: 1.1rem;">
+                            Benefits Obtained:
+                        </h3>
+                        <ul class="benefits-list">
+                            <li>35+ hrs of Training</li>
+                            <li>Industry based assessments</li>
+                            <li>Outcome based learning</li>
+                            <li>Industry based hands on projects</li>
+                            <li>Lifetime LMS Access</li>
+                            <li>Certificate of Completion</li>
+                        </ul>
+                    </div>
+
+                    <!-- Share Section -->
+                    <div class="share-section">
+                        <h3>SHARE:</h3>
+                        <div class="share-buttons">
+                            <button class="share-btn" onclick="shareOnFacebook()">📘 Facebook</button>
+                            <button class="share-btn" onclick="shareOnTwitter()">🐦 Twitter</button>
+                            <button class="share-btn" onclick="shareOnLinkedIn()">💼 LinkedIn</button>
+                            <button class="share-btn" onclick="shareOnWhatsApp()">💬 WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: var(--spacing-3xl);">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Skillumni</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">India's most trusted online training &
+                        bootcamp platform helping students, graduates, and professionals master in-demand skills.</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Where Education Meets Employability</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="../index.html#about">About Us</a></li>
+                        <li><a href="../index.html#courses">Courses</a></li>
+                        <li><a href="../index.html#pricing">Pricing</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../refund-policy.html">Refund Policy</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@skillumni.com">support@skillumni.com</a></li>
+                        <li><a href="tel:+916361164382">+91 63611 64382</a></li>
+                        <li style="color: var(--text-secondary); line-height: 1.6;">552, 2nd Floor 16th Main, 15th Cross
+                            Rd, 4th Sector, HSR Layout, Bengaluru, Karnataka 560102</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="margin-bottom: 0.5rem;">Company Name: UYPS Skillspace Edutech Private Limited | Business Name:
+                    Skillumni</p>
+                <p style="margin-bottom: 1rem;">GSTIN/UIN: 29AADCU7773Q1Z8</p>
+                <p>© 2025 Skillumni. UYPS SKILLSPACE EDUTECH PRIVATE LIMITED All Rights Reserved.</p>
+
+                <div class="footer-legal">
+                    <a href="../disclaimer.html">Disclaimer</a>
+                    <a href="../privacy-policy.html">Privacy Policy</a>
+                    <a href="../refund-policy.html">Cancellation & Refund</a>
+                    <a href="../terms-of-service.html">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        function shareOnFacebook() {
+            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank');
+        }
+
+        function shareOnTwitter() {
+            window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=Check out this Cyber Security course at Skillumni!', '_blank');
+        }
+
+        function shareOnLinkedIn() {
+            window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href), '_blank');
+        }
+
+        function shareOnWhatsApp() {
+            window.open('https://wa.me/?text=Check out this Cyber Security course at Skillumni! ' + encodeURIComponent(window.location.href), '_blank');
+        }
+    </script>
+</body>
+
+</html>
